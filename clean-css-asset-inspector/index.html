@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clean CSS &amp; Asset Inspector — Hover CSS, Tailwind Utilities &amp; Local Asset ZIPs</title>
+    <meta
+      name="description"
+      content="Inspect spacing, typography, WCAG contrast and computed styles on hover, copy clean CSS, Tailwind utilities or palette HEX codes, and assemble palettes, fonts, design tokens and a deduplicated ZIP of SVGs, icons and images locally in your browser without signup or developer telemetry."
+    />
+    <link rel="icon" type="image/png" href="./icon-128.png" />
+    <style>
+      :root {
+        --bg: #0b1120;
+        --bg-elev: #111c33;
+        --surface: #16223a;
+        --border: #243451;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --body: #cbd5e1;
+        --sky: #38bdf8;
+        --sky-strong: #0284c7;
+        --emerald: #34d399;
+        --amber: #fbbf24;
+        --rose: #f43f5e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 460px at 50% -120px, rgba(56, 189, 248, 0.16), transparent 65%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      a {
+        color: var(--sky);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      /* Header */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(11, 17, 32, 0.86);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(36, 52, 81, 0.7);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        gap: 16px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+      }
+      .nav-links a {
+        color: var(--body);
+      }
+      .nav-links a:hover {
+        color: var(--text);
+        text-decoration: none;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      }
+      .btn:hover {
+        text-decoration: none;
+        background: #1e2f4f;
+        border-color: #3b527a;
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: var(--sky-strong);
+        border-color: var(--sky);
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+      }
+      .btn-primary:hover {
+        background: #0369a1;
+        border-color: #7dd3fc;
+      }
+      .btn-sm {
+        padding: 8px 14px;
+        font-size: 13px;
+        border-radius: 8px;
+      }
+      /* Hero */
+      .hero {
+        padding: 68px 0 56px;
+        text-align: center;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--emerald);
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+        margin-bottom: 18px;
+      }
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--emerald);
+      }
+      h1 {
+        margin: 0 auto 18px;
+        max-width: 820px;
+        font-size: clamp(32px, 5vw, 50px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+      .hero-sub {
+        margin: 0 auto 28px;
+        max-width: 680px;
+        font-size: 18px;
+        color: var(--body);
+      }
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .hero-note {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .shot-wrap {
+        margin: 40px auto 0;
+        border-radius: 16px;
+        padding: 10px;
+        background: linear-gradient(180deg, rgba(56, 189, 248, 0.25), rgba(36, 52, 81, 0.4));
+        box-shadow: 0 24px 64px rgba(2, 6, 23, 0.65);
+      }
+      .shot-wrap img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      /* Sections */
+      section {
+        padding: 56px 0;
+        border-top: 1px solid rgba(36, 52, 81, 0.65);
+      }
+      .section-title {
+        font-size: 28px;
+        line-height: 1.2;
+        margin: 0 0 10px;
+        letter-spacing: -0.015em;
+      }
+      .section-lead {
+        margin: 0 0 32px;
+        max-width: 680px;
+        color: var(--muted);
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: var(--bg-elev);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        color: #ffffff;
+      }
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--body);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--sky);
+        margin-bottom: 8px;
+      }
+      /* ZIP tree */
+      .code-box {
+        background: #080d1a;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.65;
+        color: #e2e8f0;
+        overflow-x: auto;
+      }
+      .code-box .c-dir {
+        color: var(--sky);
+        font-weight: 600;
+      }
+      .code-box .c-cmt {
+        color: var(--muted);
+      }
+      /* Permissions table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--bg-elev);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        background: rgba(15, 23, 42, 0.8);
+        color: #ffffff;
+        font-weight: 600;
+      }
+      td {
+        color: var(--body);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 1px 6px;
+        color: #e2e8f0;
+      }
+      /* CTA band */
+      .cta-band {
+        background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(15, 23, 42, 0.95));
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: 16px;
+        padding: 36px 28px;
+        text-align: center;
+      }
+      .cta-band h2 {
+        margin: 0 0 10px;
+        font-size: 26px;
+      }
+      .cta-band p {
+        margin: 0 auto 22px;
+        max-width: 560px;
+        color: var(--body);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 32px 0 48px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      @media (max-width: 820px) {
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .nav-links a.hide-sm {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="container nav-inner">
+        <a class="brand" href="#top">
+          <img src="./icon-128.png" alt="Clean CSS &amp; Asset Inspector icon" width="28" height="28" />
+          <span>Clean CSS &amp; Asset Inspector</span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="#features">Features</a>
+          <a class="hide-sm" href="#pack">Page Pack ZIP</a>
+          <a class="hide-sm" href="#privacy">Permissions</a>
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          
+          <span class="btn btn-sm" aria-disabled="true">Chrome Web Store · Coming Soon</span>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top">
+      <div class="container">
+        <div class="hero">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Local ZIP Assembly &middot; Zero Developer Telemetry &middot; Zero Signup &middot; Manifest V3
+          </div>
+          <h1>Hover CSS, Tailwind Utilities &amp; Local Asset ZIPs — Without Tracking</h1>
+          <p class="hero-sub">
+            Inspect spacing, typography, WCAG contrast, and computed styles on hover. Copy clean
+            CSS, viewport-equivalent Tailwind classes, or palette HEX colors in one click, and
+            assemble page palettes, fonts, design tokens, and a deduplicated ZIP of SVGs, icons, and
+            images locally in your browser.
+          </p>
+          <div class="hero-cta">
+            
+            <span class="btn btn-primary" aria-disabled="true">Chrome Web Store · Coming Soon (Free)</span>
+            <a class="btn" href="#pack">See What's Inside the ZIP</a>
+          </div>
+          <div class="hero-note">
+            Activates only on the supported tab you click (<code>activeTab</code>) &middot; Zero
+            <code>&lt;all_urls&gt;</code> background scripts &middot; First result in under 30 seconds
+          </div>
+
+          <div class="shot-wrap">
+            <img
+              src="./screenshot-hud.png"
+              alt="Clean CSS &amp; Asset Inspector HUD showing box-model spacing guides, WCAG contrast badge, and Tailwind Utilities copy panel in Chrome"
+              width="1280"
+              height="800"
+            />
+          </div>
+        </div>
+
+        <section id="features">
+          <h2 class="section-title">Everything you need for fast, honest design handoff</h2>
+          <p class="section-lead">
+            Built to replace fragile multi-extension stacks and bloated suites that inject scripts
+            into every site you browse. Works on supported <code>http://</code> and
+            <code>https://</code> pages (excluding browser-restricted tabs like
+            <code>chrome://</code> and the Chrome Web Store).
+          </p>
+          <div class="grid-3">
+            <div class="card">
+              <div class="tag">Hover HUD</div>
+              <h3>Spacing, Box Model &amp; Typography</h3>
+              <p>
+                See margin, padding, gap, pixel distance guides, dimensions, font family, size,
+                weight, line-height, and hex color inside a Shadow DOM overlay with zero network
+                requests while hovering.
+              </p>
+            </div>
+            <div class="card">
+              <div class="tag">Accessibility</div>
+              <h3>Honest WCAG Contrast</h3>
+              <p>
+                Estimates AA/AAA contrast ratios across sRGB and modern CSS Color 4 (including
+                OKLCH). Explicitly flags <strong>Uncertain contrast</strong> over gradients,
+                background images, translucent layers, or blend modes instead of guessing.
+              </p>
+            </div>
+            <div class="card">
+              <div class="tag">Code Copy</div>
+              <h3>Clean CSS, Tailwind &amp; HEX</h3>
+              <p>
+                Lock any element (navigate parent/child/siblings with arrow keys) and copy distilled
+                CSS without browser-default noise, viewport-equivalent Tailwind utilities, or
+                palette HEX swatches. Never reads your clipboard.
+              </p>
+            </div>
+            <div class="card">
+              <div class="tag">Design System</div>
+              <h3>Palettes, Fonts &amp; Tokens</h3>
+              <p>
+                Automatically extracts clustered page colors, computed font usage, accessible
+                <code>@font-face</code> webfont files (<code>.woff2</code>/<code>.woff</code>/<code>.ttf</code>/<code>.otf</code>),
+                and ready-to-import <code>tokens.json</code> + <code>tokens.css</code>.
+              </p>
+            </div>
+            <div class="card">
+              <div class="tag">Offline Archive</div>
+              <h3>Single Deduplicated Asset ZIP</h3>
+              <p>
+                Bundles inline SVGs, flattened <code>&lt;symbol&gt;</code>/<code>&lt;use&gt;</code>
+                sprites, nested <code>&lt;svg&gt;&lt;image&gt;</code> assets, favicons,
+                <code>&lt;img&gt;</code>/<code>srcset</code>, and CSS backgrounds into one ZIP — no
+                50-window Save-As storm.
+              </p>
+            </div>
+            <div class="card">
+              <div class="tag">Zero Silent Drops</div>
+              <h3>Coverage Report &amp; Auto-Revoked Retry</h3>
+              <p>
+                Every export includes an explicit ledger of saved, deduplicated, and omitted files
+                with safe fixed category reasons (including <code>insecure_http_blocked</code> for
+                plaintext HTTP or unverified redirects, and blocking URLs with embedded credentials
+                before fetch without ever echoing raw error URLs or status text). If a cross-origin
+                HTTPS host fails without permission, click <strong>Retry Missing</strong> to approve
+                just those HTTPS origin patterns — origins whose prior permission state cannot be
+                verified are skipped safely, newly granted origins are automatically revoked right
+                after Retry Missing finishes, and any startup storage or post-restart verification
+                failure is preserved and retried automatically with a visible HUD warning and manual
+                fallback until verified.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="pack">
+          <h2 class="section-title">What's inside a local Page Pack ZIP</h2>
+          <p class="section-lead">
+            Every exported archive is deduplicated by SHA-256 content hash, assembled locally in
+            your browser, and bounded at 10 MB per file / 50 MB per archive. Network URLs written to
+            metadata are sanitized to origin and path only (embedded credentials, query parameters,
+            and fragments stripped, except SVG symbol fragment IDs for inline
+            <code>&lt;symbol&gt;</code> assets and missing external sprite-symbol notices), and
+            inline <code>data:</code> URIs are recorded in metadata and aliases as opaque
+            <code>inline-data:&lt;hash&gt;</code> identifiers while saving the decoded asset file;
+            <code>manifest-report.json</code>, <code>README.txt</code>, and
+            <code>tokens/tokens.json</code> include the sanitized page URL, title, and timestamp,
+            while <code>tokens/tokens.css</code> includes only the sanitized page URL in a top
+            comment — review before sharing.
+          </p>
+          <div class="grid-2">
+            <div class="code-box" aria-label="Exported ZIP file layout">
+              <div><span class="c-dir">clean-pack-example.com-2026-12-23.zip</span></div>
+              <div>├── <span class="c-dir">tokens/</span></div>
+              <div>│&nbsp;&nbsp; ├── tokens.json <span class="c-cmt"># Structured color, type, spacing &amp; radius tokens</span></div>
+              <div>│&nbsp;&nbsp; ├── tokens.css &nbsp;<span class="c-cmt"># Ready-to-paste :root CSS custom properties (sanitized URL comment only)</span></div>
+              <div>│&nbsp;&nbsp; └── palette.json <span class="c-cmt"># Clustered page colors with usage counts</span></div>
+              <div>├── <span class="c-dir">fonts/</span></div>
+              <div>│&nbsp;&nbsp; ├── fonts.css &nbsp;&nbsp;<span class="c-cmt"># Local @font-face declarations for bundled files</span></div>
+              <div>│&nbsp;&nbsp; ├── fonts.json &nbsp;<span class="c-cmt"># Computed &amp; bundled font inventory</span></div>
+              <div>│&nbsp;&nbsp; └── *.woff2 / *.ttf <span class="c-cmt"># Accessible HTTPS webfont files</span></div>
+              <div>├── <span class="c-dir">svgs/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-cmt"># Inline SVGs + resolved sprites + nested images</span></div>
+              <div>├── <span class="c-dir">icons/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-cmt"># Favicons &amp; touch icons</span></div>
+              <div>├── <span class="c-dir">images/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-cmt"># img, picture, srcset &amp; CSS background images</span></div>
+              <div>├── manifest-report.json <span class="c-cmt"># Sanitized page/asset URLs, title &amp; coverage ledger</span></div>
+              <div>└── README.txt &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-cmt"># Human-readable export summary &amp; licensing note</span></div>
+            </div>
+            <div class="card" style="display: flex; flex-direction: column; justify-content: center; gap: 16px">
+              <div>
+                <div class="tag">How It Works</div>
+                <h3>First result in under 30 seconds</h3>
+              </div>
+              <p><strong>1. Click the toolbar icon</strong> on a supported webpage (<code>http://</code> or <code>https://</code>) to activate on that tab only.</p>
+              <p><strong>2. Hover</strong> to check spacing, typography, colors, and WCAG contrast with zero network calls.</p>
+              <p><strong>3. Click to lock</strong> and hit <strong>Copy CSS</strong> or <strong>Copy Tailwind</strong>.</p>
+              <p><strong>4. Click Export Page Pack</strong> to fetch referenced HTTPS assets directly from the page's hosts/CDNs (plaintext HTTP and unverified redirects are skipped) and build your local ZIP + Coverage Report.</p>
+              <p><strong>5. Press Esc</strong> to unmount completely — zero leftover DOM nodes or listeners.</p>
+            </div>
+          </div>
+          <p style="margin-top: 16px; font-size: 13px; color: var(--muted)">
+            Export and reuse only assets you have permission to use. Downloading fonts and images
+            does not grant a license.
+          </p>
+        </section>
+
+        <section id="privacy">
+          <h2 class="section-title">Least-privilege permissions. Transparent network behavior.</h2>
+          <p class="section-lead">
+            No developer backend, no telemetry, no <code>cookies</code> permission, no
+            <code>webRequest</code> permission, no <code>debugger</code> permission, and no
+            <code>&lt;all_urls&gt;</code> content scripts. During <em>Export Page Pack</em> or
+            <em>Retry Missing</em>, your browser fetches referenced <code>https://</code> assets
+            directly from the inspected site and its CDNs (plaintext <code>http://</code> downloads
+            and unverified redirects are blocked; destination servers see standard browser
+            IP/headers, same-origin HTTPS fetches use <code>credentials: "same-origin"</code>, and
+            cross-origin service-worker fetches use <code>credentials: "omit"</code>).
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Manifest Permission</th>
+                <th>Exact Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>activeTab</code> + <code>scripting</code></td>
+                <td>Activates only on the active tab after you click the extension icon.</td>
+              </tr>
+              <tr>
+                <td><code>storage</code></td>
+                <td>Local-only on-device counters and bounded 200-entry lifecycle log (<code>ccai_local_analytics_v1</code>) plus transient Retry Missing permission lease state (<code>ccai_temp_permissions_v1</code>, preserved on transient storage read errors and removed once all temporary permissions are revoked) in <code>chrome.storage.local</code> — never synced or transmitted.</td>
+              </tr>
+              <tr>
+                <td><code>downloads</code></td>
+                <td>Saves your locally built Page Pack <code>.zip</code> file (from an in-memory <code>data:</code> URL) and verifies completion by ID.</td>
+              </tr>
+              <tr>
+                <td><code>optional_host_permissions</code><br />(<code>https://*/*</code>)</td>
+                <td>Not requested on install (no <code>http://*/*</code>). Prompted per HTTPS origin pattern (<code>https://&lt;host&gt;/*</code>, covering all paths and ports on that host) only if you click <em>Retry Missing</em> after cross-origin HTTPS fetch failures (origins whose prior state cannot be verified via <code>permissions.contains()</code> are skipped rather than granted untracked). Newly granted origins are ref-counted across tabs, reserved during concurrent multi-origin prompts, persisted across MV3 worker restarts, and automatically revoked right after Retry Missing finishes; if startup storage reads, post-restart <code>contains()</code> verification, or <code>remove()</code> fail, pending verification/reconciliation state is preserved (never reported as cleanly revoked) and retried once APIs recover, with a visible warning (including on next open) so you can review or revoke manually at <code>chrome://extensions</code> &rarr; Details &rarr; Site access.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 14px; font-size: 14px; color: var(--muted)">
+            Read our full <a href="./privacy-policy.html">Privacy Policy</a> for exact network, ZIP metadata, and local storage disclosures.
+          </p>
+        </section>
+
+        <section>
+          <div class="cta-band">
+            <h2>Inspect cleanly. Package locally.</h2>
+            <p>
+              Free on Chrome Web Store with no signup, no developer telemetry, and no background scripts.
+            </p>
+            
+            <span class="btn btn-primary" aria-disabled="true">Coming Soon on Chrome Web Store</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-row">
+          <div>&copy; 2026 Clean CSS &amp; Asset Inspector &middot; v1.0.0</div>
+          <div class="footer-links">
+            <span>Chrome Web Store (Coming Soon)</span>
+            <a href="./privacy-policy.html">Privacy Policy</a>
+            <a href="mailto:support@appinagents.ru">Support</a>
+          </div>
+        </div>
+        <div>
+          Tailwind CSS is a trademark of Tailwind Labs Inc. Google Chrome is a trademark of Google
+          LLC. Clean CSS &amp; Asset Inspector is an independent tool and is not affiliated with or
+          endorsed by Tailwind Labs Inc. or Google LLC.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

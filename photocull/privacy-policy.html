@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CullShot — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #007aff;
+      --badge-bg: #e8f8ef;
+      --badge-text: #0f7a3c;
+      --code-bg: #f3f4f6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --card: #141a26;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #263042;
+        --accent: #3b82f6;
+        --badge-bg: #0f2e1d;
+        --badge-text: #4ade80;
+        --code-bg: #1f2937;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.2; }
+    h2 { margin: 28px 0 10px; font-size: 1.25rem; border-top: 1px solid var(--border); padding-top: 20px; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    code {
+      background: var(--code-bg);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    th {
+      color: var(--text);
+      background: var(--code-bg);
+      font-weight: 600;
+    }
+    .meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .placeholder {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+    @media (max-width: 600px) {
+      main { padding: 24px 18px; }
+      h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">100% On-Device · Zero Data Collected · Zero Ads</div>
+    <h1>Privacy Policy for CullShot</h1>
+    <p class="meta">
+      <strong>App:</strong> CullShot: Swipe Photo Cleaner (<code>ru.appinagents.cullshot</code>, iOS)<br>
+      <strong>Effective Date:</strong> December 27, 2026<br>
+      <strong>Developer / Contact:</strong> Vasily Isaev (AppInside) · <a href="mailto:support@appinagents.ru">support@appinagents.ru</a>
+    </p>
+
+    <p>
+      CullShot is engineered to help you clean duplicate, similar, and blurry photos locally on your iPhone.
+      <strong>CullShot does not collect, transmit, upload, sell, or share your photos, metadata, or personal information.</strong>
+      Every analysis, face-alignment check, and storage estimate runs locally on your device. (Apple system features you choose to enable in iOS Settings—such as iCloud Photos or iCloud/Finder device backups—remain controlled by Apple under your iOS configuration.)
+    </p>
+
+    <h2>1. Photo Library Access &amp; On-Device Processing</h2>
+    <p>
+      CullShot requests read/write access to your Apple Photos library (<code>NSPhotoLibraryUsageDescription</code>) only when you tap <strong>Scan &amp; Clean Photos</strong> (or <strong>Resume Cleaning</strong> / <strong>Start Fresh Recent-First Scan</strong>). You may grant either <strong>Full Access</strong> or <strong>Selected Photos (Limited Access)</strong>.
+    </p>
+    <ul>
+      <li><strong>On-Device Frameworks Only:</strong> Similarity clustering, sharpness/blur scoring, face landmark alignment, eye-openness evaluation, and exact-duplicate hashing run locally using Apple <code>Vision</code> (<code>VNGenerateImageFeaturePrintRequest</code>, <code>VNDetectFaceLandmarksRequest</code>, <code>VNDetectFaceCaptureQualityRequest</code>, and iOS 18+ <code>VNCalculateImageAestheticsScoresRequest</code>), <code>Accelerate/vImage</code>, and <code>CryptoKit</code> (SHA-256 over normalized pixel buffers).</li>
+      <li><strong>No Cloud Uploads or iCloud Downloads by CullShot:</strong> During scanning and display, CullShot requests local assets with <code>PHImageRequestOptions.isNetworkAccessAllowed = false</code> and never uploads photos or metadata to any server. Photos stored only in iCloud are skipped and flagged rather than downloaded.</li>
+      <li><strong>In-Memory Image Caches Only:</strong> Preview thumbnails and aligned face crops are cached strictly in volatile memory using <code>NSCache</code> configured with count limits (120 thumbnails / 160 face crops) and decoded bitmap byte-cost budgets (~48 MB / ~24 MB; iOS may evict items earlier under memory pressure). CullShot writes <strong>zero temporary image files</strong> to disk.</li>
+      <li><strong>User-Confirmed Deletion Only:</strong> CullShot deletes photos only after you review them and confirm Apple's native PhotoKit deletion prompt (<code>PHAssetChangeRequest.deleteAssets</code>). Deleted photos move to <strong>Apple Photos → Recently Deleted</strong>, where iOS typically keeps them recoverable for up to 30 days unless you permanently delete them earlier.</li>
+    </ul>
+
+    <h2>2. Exact Local On-Device Storage Locations &amp; Backup Exclusion Preference</h2>
+    <p>
+      CullShot stores its local state strictly inside its sandboxed iOS app container under <code>Library/Application Support/PhotoCull/</code>—or, if iOS reports <code>Application Support</code> as unavailable, under <code>tmp/PhotoCull/</code>—for <strong>both</strong> files below. CullShot never transmits these files off your device and does <strong>not</strong> store keys in <code>UserDefaults</code>.
+    </p>
+    <p>
+      <strong>iCloud / System Backup Exclusion Preference:</strong> CullShot requests on a best-effort basis that iOS exclude the <code>PhotoCull</code> storage directory, <code>checkpoints.sqlite3</code> (and existing <code>-wal</code> / <code>-shm</code> sidecars), and <code>telemetry-zero-pii.json</code> (re-requested after each atomic write replacement) from iCloud and system device backups by setting <code>URLResourceValues.isExcludedFromBackup = true</code>. Per Apple's documentation, this attribute communicates an app preference rather than a guarantee—iOS makes the final decision on what is included in backups, and setting the flag can fail silently without interrupting the app.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Local File Path (Sandboxed)</th>
+          <th>Stored Fields</th>
+          <th>Purpose &amp; Retention</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Library/Application Support/PhotoCull/checkpoints.sqlite3</code><br>(or <code>tmp/PhotoCull/checkpoints.sqlite3</code> fallback; plus SQLite WAL sidecars <code>-wal</code> / <code>-shm</code>)</td>
+          <td>Session UUID (<code>sessionID</code>); session start &amp; last-update timestamps (<code>startedAt</code>, <code>updatedAt</code>); scan cursor offset, head &amp; anchor asset IDs, deferred recluster &amp; scan-completion flags; PhotoKit local asset identifiers (<code>PHAsset.localIdentifier</code>) for scanned, reviewed, skipped iCloud-only, and failed-analysis assets; latest local error message if any; photo metadata descriptors (creation date, pixel width/height, estimated byte size, burst/favorite/screenshot flags); computed on-device analysis scores (blur/sharpness metrics, normalized face bounding &amp; eye-crop coordinates, eye-openness scores, uncertainty flags, archived <code>VNFeaturePrintObservation</code> bytes, 192-float compact color vectors, SHA-256 pixel hashes); active &amp; completed group IDs; Keep/Trash/Best Shot decisions; and session deletion totals (completed group count, total deleted count, total estimated bytes freed).</td>
+          <td>Allows pausing, closing, or restarting CullShot and resuming on the next unreviewed group without re-sorting finished groups when checkpoint writes succeed. Under critically low free space (&lt;10 MB), checkpoint writes may be skipped. Cleared upon successful reset via <strong>Start Fresh Recent-First Scan</strong> (requires Photos permission), or removed from your device container when you uninstall CullShot (uninstalling does not erase any prior device backups already created by iOS).</td>
+        </tr>
+        <tr>
+          <td><code>Library/Application Support/PhotoCull/telemetry-zero-pii.json</code><br>(or <code>tmp/PhotoCull/telemetry-zero-pii.json</code> fallback)</td>
+          <td><code>firstInstallDate</code>, <code>hasLoggedFirstSuccess</code> boolean, and up to 500 local diagnostic event records. Each event stores an event name limited strictly to 4 events (<code>install_open</code>, <code>first_success_action</code>, <code>repeat_action</code>, <code>limit_hit</code>), an <strong>ISO-8601 event timestamp</strong>, and allowlisted non-identifying fields: first-launch boolean, photo auth category (<code>full</code>/<code>limited</code>/<code>denied</code>/<code>restricted</code>/<code>not_determined</code>), resumed-session flag, elapsed milliseconds, group category (<code>duplicate</code>/<code>similar</code>/<code>blurry</code>), integer counts, rounded estimated MB freed, boolean Best Shot override / uncertain-face flags, days since install, and purchase prompt outcome.</td>
+          <td>Strictly local, zero-PII diagnostic log (no IDFA, no user IDs, no device IDs, no filenames, no asset identifiers, no EXIF, and no image data). Saved via Foundation's <code>.atomic</code> write option (which may briefly create a temporary replacement file in the same directory before replacing the file and re-requesting backup exclusion on a best-effort basis). Never uploaded by CullShot. Not cleared by Start Fresh; removed from your device container when you uninstall the app (uninstalling does not erase any prior device backups already created by iOS).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <em>Fallback behavior:</em> If iOS reports <code>Application Support</code> as unavailable, CullShot selects <code>tmp/PhotoCull/</code> for both files. Separately, if opening SQLite fails, checkpoints fall back to an in-memory store for that session (so progress is not persisted across restarts), while local telemetry still attempts to write <code>telemetry-zero-pii.json</code> to disk when possible. Under critically low device storage (&lt;10 MB free), SQLite checkpoint writes may be skipped to avoid filling your device.
+    </p>
+
+    <h2>3. Outbound Network Requests &amp; Third-Party Services</h2>
+    <ul>
+      <li><strong>Zero Developer Servers or Third-Party SDKs:</strong> CullShot contains zero ad networks, zero third-party analytics SDKs, zero crash-reporting SDKs, zero social SDKs, and zero IDFA/cross-app tracking.</li>
+      <li><strong>Version 1.0.0 Network Activity:</strong> In Version 1.0.0, optional monetization is disabled (<code>isPaywallEnabled = false</code>) and CullShot makes <strong>zero outbound network requests</strong>, including zero StoreKit entitlement, price, purchase, or restore calls.</li>
+      <li><strong>Apple System Services:</strong>
+        <ul>
+          <li><em>iCloud Photos &amp; Device Backups:</em> If you have iCloud Photos enabled in iOS Settings, deletions you confirm in CullShot are synced by Apple's Photos framework across your signed-in devices under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>. CullShot asks iOS on a best-effort basis to exclude its own local storage folder and files from iCloud/system device backups, though iOS makes the final backup decision and your Apple Photos library remains managed according to your iOS settings.</li>
+          <li><em>Optional Future In-App Purchase (StoreKit 2):</em> If a future update enables our optional one-time Lifetime unlock (<code>ru.appinagents.cullshot.lifetime</code>) and you choose to view, purchase, or restore it, Apple's StoreKit 2 framework communicates directly with Apple's App Store servers to process your transaction. CullShot never receives your Apple ID password or payment card details.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>4. Apple Required Reason APIs (<code>PrivacyInfo.xcprivacy</code>)</h2>
+    <p>In accordance with Apple's Privacy Manifest requirements, CullShot declares only the Required Reason system API it uses locally:</p>
+    <ul>
+      <li><code>NSPrivacyAccessedAPICategoryDiskSpace</code> (Reason <code>E174.1</code>): Checks available device storage to activate Low-Storage Safe Mode (smaller in-memory scan batches) and verify safe free space before writing small SQLite checkpoints.</li>
+    </ul>
+
+    <h2>5. Your Controls &amp; Data Deletion</h2>
+    <ul>
+      <li><strong>Reset Scan Data:</strong> When a resumable session exists and Photos access is granted, tapping <strong>Start Fresh Recent-First Scan</strong> inside CullShot clears the saved SQLite checkpoint and analyzed-asset tables (upon successful reset), clears in-memory preview caches, and starts a new recent-first scan. It does <strong>not</strong> clear <code>telemetry-zero-pii.json</code>.</li>
+      <li><strong>Revoke Photo Access:</strong> Go to <strong>iOS Settings → Privacy &amp; Security → Photos → CullShot</strong> at any time to change between Full Access, Selected Photos, or None.</li>
+      <li><strong>Delete All Local App Data:</strong> Uninstalling CullShot from your iPhone removes its sandboxed local app container from the device, including <code>checkpoints.sqlite3</code> (plus <code>-wal</code>/<code>-shm</code>) and <code>telemetry-zero-pii.json</code>. Uninstalling CullShot removes only the local device container and does not erase any prior iCloud or computer backups already created by iOS/Finder (CullShot requests best-effort exclusion via <code>isExcludedFromBackup = true</code>, but iOS controls final backup inclusion). Uninstalling CullShot does not alter your Apple Photos library or your iCloud Photos / device backup settings.</li>
+      <li><strong>Recover Deleted Photos:</strong> Open Apple's built-in <strong>Photos</strong> app → <strong>Utilities → Recently Deleted</strong> within the standard up to 30-day window to restore photos you deleted, unless you have already permanently emptied or deleted them from Recently Deleted.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      CullShot does not knowingly collect any personal information from anyone, including children under 13, because the app collects no personal data at all.
+    </p>
+
+    <h2>7. Changes to This Policy &amp; Contact</h2>
+    <p>
+      If a future version changes how data is processed (for example, when enabling optional one-time Apple StoreKit purchases), we will update this policy and its Effective Date before release.
+    </p>
+    <p>
+      Questions about this Privacy Policy? Contact us at
+      <a href="mailto:support@appinagents.ru">support@appinagents.ru</a>.
+    </p>
+  </main>
+</body>
+</html>

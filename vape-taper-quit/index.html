@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PuffLedger — 1-Tap Vape Taper &amp; Quit Counter for iPhone and Apple Watch</title>
+  <meta name="description" content="Log puffs in one tap from Lock Screen widgets, Live Activity, Action Button, or the Apple Watch companion app. Track declining daily ceilings or a slip-tolerant quit streak with local history and manual JSON/CSV export.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --teal: #00b8c4;
+      --teal-dark: #0d9488;
+      --teal-soft: #ecfeff;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    /* Top nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink);
+      color: #ffffff !important;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .nav-cta:hover { background: #1e293b; }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-soft);
+      color: #0f766e;
+      border: 1px solid #a5f3fc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.2rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 560px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid #99f6e4;
+      background: var(--teal-soft);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .store-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      font-size: 0.9rem;
+      color: #334155;
+      font-weight: 500;
+    }
+    .trust-strip span::before {
+      content: "✓ ";
+      color: var(--teal-dark);
+      font-weight: 800;
+    }
+
+    /* Phone mockup */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 310px;
+      background: #0f172a;
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 34px;
+      background: #ffffff;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Feature grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .card-icon.indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Data Safety banner */
+    .safety-panel {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 24px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .safety-panel .eyebrow { color: #5eead4; }
+    .safety-panel h2 { color: #ffffff; }
+    .safety-panel p { color: #cbd5e1; margin: 0 0 16px; }
+    .safety-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .safety-list li {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+    .safety-list strong { color: #ffffff; display: block; margin-bottom: 2px; }
+
+    /* Pricing box */
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .price-tag {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0 0 6px;
+    }
+    .price-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 20px;
+    }
+
+    /* Disclaimer & Footer */
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 920px) {
+      .hero, .safety-panel, .pricing-card {
+        grid-template-columns: 1fr;
+      }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+    }
+    @media (max-width: 560px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .safety-panel, .pricing-card { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">+1</span>
+        <span>PuffLedger</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#surfaces">4 Surfaces</a>
+        <a href="#features">Taper &amp; Streak</a>
+        <a href="#safety">Data Safety</a>
+        <a href="./privacy-policy.html">Privacy</a>
+        <a class="nav-cta" href="#availability">Availability</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      
+      <section class="hero">
+        <div>
+          <div class="pill">Adults Only · iOS 17+ &amp; watchOS 10+ · Zero Accounts</div>
+          <h1>1-Tap Vape Taper &amp; Quit Counter Built for Local History.</h1>
+          <p class="hero-sub">
+            Log puffs in one tap from interactive Lock Screen widgets, Live Activity, Action Button, or the Apple Watch companion app. Follow a transparent declining daily ceiling or track a slip-tolerant quit streak—with on-device storage and verifiable local backups.
+          </p>
+
+          <div class="cta-row" id="availability">
+            <span class="status-badge">iOS App Store — Release Pending Review</span>
+            <a class="btn-secondary" href="./privacy-policy.html">Read Privacy Policy</a>
+          </div>
+          <p class="store-note">
+            The live iOS App Store download button will be added here once PuffLedger is published on the App Store.
+          </p>
+
+          <div class="trust-strip">
+            <span>Fast first log with no account wall</span>
+            <span>No onboarding quiz or ads</span>
+            <span>Manual JSON &amp; CSV export (no paywall)</span>
+          </div>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <img
+              src="assets/app-dashboard.png"
+              alt="PuffLedger iPhone dashboard showing Daily Ceiling and Quit Streak toggle, +1 Puff button, Estimated Savings, and 3-Min Breathe timer"
+              width="310"
+              height="672"
+            >
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="surfaces">
+        <div class="section-head">
+          <div class="eyebrow">Built for Real Life</div>
+          <h2>Fast logging across 4 native Apple surfaces</h2>
+          <p class="section-lead">PuffLedger puts +1 Puff where your thumb and wrist already are, writing directly to your local ledger.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-icon">1</div>
+            <h3>Lock Screen Widgets</h3>
+            <p>Circular, Rectangular, and Home Screen Small widgets support 1-tap +1 logging (requires standard Face ID / Touch ID unlock on a locked iPhone per iOS rules). The Inline Lock Screen widget is display-only.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">2</div>
+            <h3>Live Activity</h3>
+            <p>Keep your declining daily ceiling bar pinned on Lock Screen and Dynamic Island during active 8-hour sessions. Tap the Live Activity's +1 button to log an event, and start, refresh, or stop sessions in the app's <em>Fast Surfaces</em> sheet.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">3</div>
+            <h3>Action Button</h3>
+            <p>Map the native <em>Log +1 Puff</em> App Shortcut to your iPhone Action Button to record straight into your local ledger without opening the app.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">4</div>
+            <h3>Apple Watch Companion</h3>
+            <p>Companion watchOS app with offline logging plus interactive Circular and Rectangular complications (Corner and Inline are display-only). Queued entries sync via Apple WatchConnectivity and reconcile idempotently across midnight.</p>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="features">
+        <div class="section-head">
+          <div class="eyebrow">Flexible Reduction or Cold Turkey</div>
+          <h2>Honest math, slip-tolerant streaks, and calm craving resets</h2>
+          <p class="section-lead">Clear declining daily ceilings, honest slip tracking, and a simple 3-minute breathing cue—with zero consumption rewards.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">↓</div>
+            <h3>Declining Daily Ceilings</h3>
+            <p>Set your starting daily cap, step-down rate, interval, and floor. Every daily ceiling shows its exact editable formula—strictly framed as an upper bound with zero consumption rewards.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⏱</div>
+            <h3>Slip-Tolerant Quit Streak</h3>
+            <p>Ready for zero? Switch to Quit Streak mode. If a slip happens, log it honestly while keeping your prior history and longest clean stretches intact.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon indigo">~</div>
+            <h3>3-Min Breathing &amp; Est. Savings</h3>
+            <p>Tap once for a 3-minute pacing timer (4s inhale · 4s hold · 6s exhale) configured with <code>.ambient</code> audio mixing for background audio—plus live estimated money saved from your weekly vape spend.</p>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="safety">
+        <div class="safety-panel">
+          <div>
+            <div class="eyebrow">Versioned Local Architecture</div>
+            <h2>Designed to protect your history across updates</h2>
+            <p>PuffLedger treats your habit log like an append-only ledger so normal app upgrades and Watch syncs stay predictable.</p>
+            <p>Every tap gets a unique UUID and append-only Undo tombstone, backed by versioned SwiftData schema migrations and independent rotating local snapshots.</p>
+          </div>
+          <ul class="safety-list">
+            <li>
+              <strong>Local-First Storage (No CloudKit in v1.0.0)</strong>
+              Stored locally in each device's App Group container (or app-private fallback) with no user accounts, no third-party analytics SDKs, no HealthKit access, and no CloudKit uploads. Paired Watch sync uses Apple WatchConnectivity, exports are manual via the Share Sheet, and standard iOS/iCloud device backups remain controlled by your iOS Settings.
+            </li>
+            <li>
+              <strong>SHA-256 Verified Local Snapshots</strong>
+              Up to 20 rotating local snapshots stay independent of the database. If storage fails to open, PuffLedger switches to Storage Recovery (pausing ordinary history and export until reopened or restored) and leaves original files untouched until recovery moves them into <code>PreservedStores/</code> before rebuilding.
+            </li>
+            <li>
+              <strong>Manual JSON &amp; CSV Export / Restore</strong>
+              While your local database is open, prepare and share a full JSON backup (ledger + taper plan) or CSV event log via the iOS Share Sheet, and select a saved file to restore or merge.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      
+      <section id="pricing">
+        <div class="pricing-card">
+          <div>
+            <div class="eyebrow">Simple Release Model</div>
+            <h2>Free launch with zero accounts and zero subscriptions</h2>
+            <p class="section-lead">
+              Version 1.0.0 launches <strong>completely free</strong> with no account required, no ads, and no active in-app purchases or subscriptions. Normal history viewing and manual JSON/CSV export are never paywalled (if the local database cannot open, Storage Recovery lets you retry or restore from a local snapshot or JSON backup first).
+            </p>
+          </div>
+          <div>
+            <div class="price-tag">$0 Launch</div>
+            <p class="price-sub">No accounts, no ads, and no active subscriptions in v1.0.0.</p>
+            <a class="btn-secondary" href="./privacy-policy.html">Review Privacy Policy</a>
+          </div>
+        </div>
+      </section>
+
+      
+      <div class="disclaimer" role="note">
+        <strong>Non-Medical Utility Disclaimer:</strong> For personal tracking only. This app does not provide medical advice or treatment. Consult a healthcare professional about quitting nicotine. PuffLedger is a personal habit-logging utility for adults reducing or stopping vaping—not a medical device, clinical cessation program, or nicotine replacement dosing tool.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 PuffLedger · For iPhone (iOS 17+) &amp; Apple Watch (watchOS 10+)</div>
+      <div class="footer-links">
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <span>Support: <a href="mailto:support@appinagents.ru">support@appinagents.ru</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

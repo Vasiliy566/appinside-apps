@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Contractor Estimate, Markup vs Margin &amp; Tax Calculator — SiteBill</title>
+  <meta name="description" content="Free offline-ready job-site estimate calculator for contractors and handymen. Calculate labor, material markup vs gross margin, sales tax, and copy or print a clean quote — zero signup.">
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #DCE4F0;
+      --navy: #122E57;
+      --navy-dark: #0A1B36;
+      --blue: #0EA5E9;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --soft: #EEF4FC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--navy-dark);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--navy); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--navy); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-soft { background: var(--soft); color: var(--navy); border: 1px solid #C8DBF4; }
+    .btn-soft:hover { background: #E1EDFB; }
+    .btn-danger { background: transparent; color: #B91C1C; padding: 6px 10px; font-weight: 600; }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    .hero { margin-bottom: 28px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--navy-dark);
+    }
+    .lead { margin: 0; color: var(--muted); max-width: 68ch; font-size: 1.02rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      color: var(--navy-dark);
+    }
+    .row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: #FAFBFD;
+    }
+    input:focus, select:focus {
+      outline: 2px solid rgba(14, 165, 233, 0.35);
+      border-color: var(--blue);
+      background: #FFFFFF;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: 2fr 0.7fr 1fr 0.85fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EEF2F7;
+    }
+    @media (max-width: 640px) {
+      .item-row { grid-template-columns: 1fr 1fr; }
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #EEF2F7;
+      font-size: 0.95rem;
+    }
+    .summary-line strong { color: var(--navy-dark); }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0 8px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+    .margin-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid #C8DBF4;
+      font-size: 0.88rem;
+    }
+    .margin-box strong { color: var(--navy-dark); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .promo {
+      background: linear-gradient(155deg, #0A1B36 0%, #15386B 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .promo h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .promo p { margin: 0 0 16px; font-size: 0.9rem; color: #CBD5E1; }
+    .promo .btn-cta {
+      display: inline-flex;
+      width: 100%;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #38BDF8;
+      color: #08203E;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .promo .btn-cta:hover { background: #7DD3FC; }
+    .toast {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--green);
+      min-height: 1.2em;
+    }
+    @media print {
+      .nav, .promo, .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">SiteBill · Offline Invoice PDF</a>
+      <div class="nav-links">
+        <a href="./">iPhone App</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6851340148" rel="noopener noreferrer">Get Free iPhone App</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="pill">100% Browser-Local · Zero Signup · Works Offline</div>
+      <h1>Contractor Job-Site Estimate &amp; Markup Calculator</h1>
+      <p class="lead">
+        Price labor, materials, markup vs. gross margin, and sales tax in seconds without an account. Copy a clean quote summary or print/save to PDF straight from your browser.
+      </p>
+    </header>
+
+    <div class="layout">
+      <div>
+        <section class="card">
+          <h2>1. Job Details &amp; Pricing Rules</h2>
+          <div class="row-grid">
+            <div>
+              <label for="jobName">Job / Client Name</label>
+              <input id="jobName" type="text" value="Kitchen Faucet &amp; Valve Replacement">
+            </div>
+            <div>
+              <label for="markupPct">Material Markup (%)</label>
+              <input id="markupPct" type="number" step="1" min="0" value="25">
+            </div>
+            <div>
+              <label for="taxPct">Sales Tax (%)</label>
+              <input id="taxPct" type="number" step="0.01" min="0" value="8.25">
+            </div>
+            <div>
+              <label for="taxScope">Apply Tax To</label>
+              <select id="taxScope">
+                <option value="all">Materials + Labor</option>
+                <option value="materials">Materials Only</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>2. Line Items (Labor &amp; Materials)</h2>
+          <div id="items"></div>
+          <div class="actions no-print">
+            <button type="button" class="btn btn-soft" id="addMaterial">+ Add Material</button>
+            <button type="button" class="btn btn-soft" id="addLabor">+ Add Labor</button>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card">
+          <h2>Estimate Breakdown</h2>
+          <div class="summary-line"><span>Base Materials Cost</span><strong id="outMatCost">$0.00</strong></div>
+          <div class="summary-line"><span>Material Markup Profit</span><strong id="outMatMarkup">$0.00</strong></div>
+          <div class="summary-line"><span>Labor Total</span><strong id="outLabor">$0.00</strong></div>
+          <div class="summary-line"><span>Subtotal</span><strong id="outSubtotal">$0.00</strong></div>
+          <div class="summary-line"><span>Tax (<span id="outTaxRate">8.25</span>%)</span><strong id="outTax">$0.00</strong></div>
+          <div class="summary-total"><span>Client Quote Total</span><span id="outTotal">$0.00</span></div>
+
+          <div class="margin-box">
+            <div><strong>Markup vs. Gross Margin Reality Check</strong></div>
+            <div id="outMarginNote" style="margin-top:4px;color:#334155;">—</div>
+          </div>
+
+          <div class="actions no-print">
+            <button type="button" class="btn btn-primary" id="copyQuote" style="flex:1;">Copy Text Quote</button>
+            <button type="button" class="btn btn-soft" id="printQuote">Print / PDF</button>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="promo">
+          <h3>Need Branded PDFs + Finger Signatures Offline?</h3>
+          <p>
+            <strong>SiteBill</strong> runs 100% offline on iPhone (even in basements &amp; rural dead zones) — add your logo, capture on-screen signatures, convert Estimates to Invoices in 1 tap, track Paid/Overdue jobs, and export CSV. Free, zero login, zero ads.
+          </p>
+          <a class="btn-cta" href="https://apps.apple.com/app/id6851340148" rel="noopener noreferrer">Download SiteBill Free on iOS &rarr;</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const state = {
+      items: [
+        { name: "Moen Pull-Down Kitchen Faucet", qty: 1, unitCost: 192, kind: "material" },
+        { name: "1/4-Turn Brass Shut-Off Valves + Lines", qty: 1, unitCost: 52, kind: "material" },
+        { name: "Licensed Plumbing Labor (hrs)", qty: 2, unitCost: 95, kind: "labor" }
+      ]
+    };
+
+    const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function renderItems() {
+      const wrap = document.getElementById("items");
+      wrap.innerHTML = "";
+      state.items.forEach((it, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div>
+            <label>Description</label>
+            <input type="text" data-idx="${idx}" data-field="name" value="${it.name.replace(/"/g, "&quot;")}">
+          </div>
+          <div>
+            <label>Qty</label>
+            <input type="number" step="0.25" min="0" data-idx="${idx}" data-field="qty" value="${it.qty}">
+          </div>
+          <div>
+            <label>${it.kind === "material" ? "Unit Cost ($)" : "Rate ($)"}</label>
+            <input type="number" step="0.01" min="0" data-idx="${idx}" data-field="unitCost" value="${it.unitCost}">
+          </div>
+          <div>
+            <label>Type</label>
+            <select data-idx="${idx}" data-field="kind">
+              <option value="material" ${it.kind === "material" ? "selected" : ""}>Material</option>
+              <option value="labor" ${it.kind === "labor" ? "selected" : ""}>Labor</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-danger no-print" data-del="${idx}" aria-label="Remove item">&times;</button>
+        `;
+        wrap.appendChild(row);
+      });
+      recalc();
+    }
+
+    function compute() {
+      const markupPct = Math.max(0, parseFloat(document.getElementById("markupPct").value) || 0);
+      const taxPct = Math.max(0, parseFloat(document.getElementById("taxPct").value) || 0);
+      const taxScope = document.getElementById("taxScope").value;
+
+      let matCost = 0;
+      let laborTotal = 0;
+      state.items.forEach((it) => {
+        const line = Math.max(0, Number(it.qty) || 0) * Math.max(0, Number(it.unitCost) || 0);
+        if (it.kind === "material") matCost += line;
+        else laborTotal += line;
+      });
+      const matMarkup = matCost * (markupPct / 100);
+      const matBilled = matCost + matMarkup;
+      const subtotal = matBilled + laborTotal;
+      const taxable = taxScope === "materials" ? matBilled : subtotal;
+      const tax = taxable * (taxPct / 100);
+      const total = subtotal + tax;
+      const matGrossMarginPct = matBilled > 0 ? (matMarkup / matBilled) * 100 : 0;
+      return { markupPct, taxPct, matCost, matMarkup, matBilled, laborTotal, subtotal, tax, total, matGrossMarginPct };
+    }
+
+    function recalc() {
+      const r = compute();
+      document.getElementById("outMatCost").textContent = fmt(r.matCost);
+      document.getElementById("outMatMarkup").textContent = fmt(r.matMarkup);
+      document.getElementById("outLabor").textContent = fmt(r.laborTotal);
+      document.getElementById("outSubtotal").textContent = fmt(r.subtotal);
+      document.getElementById("outTaxRate").textContent = r.taxPct.toFixed(2).replace(/\.00$/, "");
+      document.getElementById("outTax").textContent = fmt(r.tax);
+      document.getElementById("outTotal").textContent = fmt(r.total);
+      document.getElementById("outMarginNote").textContent =
+        `A ${r.markupPct.toFixed(0)}% material markup equals a ${r.matGrossMarginPct.toFixed(1)}% gross margin on materials (${fmt(r.matMarkup)} profit before overhead).`;
+    }
+
+    document.getElementById("items").addEventListener("input", (e) => {
+      const idx = Number(e.target.dataset.idx);
+      const field = e.target.dataset.field;
+      if (Number.isNaN(idx) || !field) return;
+      state.items[idx][field] = field === "name" || field === "kind" ? e.target.value : parseFloat(e.target.value) || 0;
+      if (field === "kind") renderItems();
+      else recalc();
+    });
+
+    document.getElementById("items").addEventListener("click", (e) => {
+      if (e.target.dataset.del !== undefined) {
+        state.items.splice(Number(e.target.dataset.del), 1);
+        renderItems();
+      }
+    });
+
+    ["markupPct", "taxPct", "taxScope"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", recalc);
+    });
+
+    document.getElementById("addMaterial").addEventListener("click", () => {
+      state.items.push({ name: "Materials / Parts", qty: 1, unitCost: 45, kind: "material" });
+      renderItems();
+    });
+    document.getElementById("addLabor").addEventListener("click", () => {
+      state.items.push({ name: "Labor (hrs)", qty: 1, unitCost: 95, kind: "labor" });
+      renderItems();
+    });
+
+    document.getElementById("copyQuote").addEventListener("click", async () => {
+      const r = compute();
+      const job = document.getElementById("jobName").value.trim() || "Job Estimate";
+      const lines = state.items.map((it) => {
+        const mult = it.kind === "material" ? (1 + r.markupPct / 100) : 1;
+        const amt = (Number(it.qty) || 0) * (Number(it.unitCost) || 0) * mult;
+        return `- ${it.name} (x${it.qty}): ${fmt(amt)}`;
+      });
+      const text = [
+        `ESTIMATE: ${job}`,
+        ...lines,
+        `Subtotal: ${fmt(r.subtotal)}`,
+        `Tax (${r.taxPct}%): ${fmt(r.tax)}`,
+        `TOTAL: ${fmt(r.total)}`,
+        ``,
+        `Created with SiteBill Calculator (iPhone app: https://apps.apple.com/app/id6851340148)`
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("toast").textContent = "Quote copied to clipboard.";
+      } catch {
+        document.getElementById("toast").textContent = "Use Print / PDF or copy manually.";
+      }
+    });
+
+    document.getElementById("printQuote").addEventListener("click", () => window.print());
+    renderItems();
+  </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClefDrill: Ear &amp; Sight Trainer — Offline Music Practice Studio for iPhone &amp; iPad</title>
+  <meta name="description" content="Offline ear training, Bluetooth-calibrated rhythm tap-back, and live-mic or USB/BLE/Virtual CoreMIDI sight-reading for piano, guitar, or voice with automatic SM-2 weak-spot spaced repetition and VoiceOver labels and custom rotors.">
+  <style>
+    :root {
+      --bg: #080f22;
+      --surface: #0f1b36;
+      --surface-2: #16254a;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-strong: #2563eb;
+      --amber: #fbbf24;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #142758 0%, var(--bg) 56%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.94rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 0 32px; }
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .pill.green {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.32);
+      color: #a7f3d0;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 56ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-size: 1rem;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.38);
+    }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.07); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+    }
+    .btn-secondary:hover { text-decoration: none; border-color: var(--accent); }
+    .hero-note {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: #94a3b8;
+    }
+    .hero-device {
+      display: flex;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 290px;
+      background: #020617;
+      border: 6px solid #1e293b;
+      border-radius: 42px;
+      padding: 8px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    }
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      border-radius: 34px;
+    }
+
+    section.block {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.85rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 66ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .shot-card span {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .spec-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .spec-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .spec-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">
+        <img src="./assets/AppIcon-1024.png" alt="ClefDrill app icon" width="40" height="40">
+        <span>ClefDrill</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#privacy">Offline &amp; Privacy</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div>
+        <div class="pill-row">
+          <span class="pill green">100% Offline &middot; Airplane Mode Safe</span>
+          <span class="pill">iPhone &amp; iPad &middot; iOS 17+</span>
+          <span class="pill">VoiceOver Labels &amp; Rotors</span>
+        </div>
+        <h1>ClefDrill: Ear &amp; Sight Trainer</h1>
+        <p class="lead">
+          Offline ear training, Bluetooth-calibrated rhythm tap-back, and live-mic or USB/Bluetooth/Virtual CoreMIDI sight-reading for piano, guitar, and voice—with automatic SM-2 weak-spot spaced repetition, zero login, and zero ads.
+        </p>
+        <div class="cta-row">
+          
+          <span class="btn-primary" aria-disabled="true" style="opacity:0.75;cursor:default">Coming Soon on the App Store</span>
+          <a class="btn-secondary" href="#screenshots">Explore Studio Screens</a>
+        </div>
+        <p class="hero-note">
+          Open &rarr; pick Instrument, Input &amp; Drill Mode &rarr; tap <strong>Start 60-Second Drill</strong>. No account wall. No ad interruptions.
+        </p>
+      </div>
+      <div class="hero-device">
+        <div class="phone-frame">
+          <img src="./screenshots/01-home-studio.png" alt="ClefDrill Studio Home screen on iPhone showing instrument, input, drill mode, and Start 60-Second Drill button">
+        </div>
+      </div>
+    </header>
+
+    <section class="block" id="features">
+      <h2>One Unified Offline Practice Studio</h2>
+      <p class="section-sub">
+        Replace fragmented, subscription-heavy apps with a fast, deterministic native iOS studio engineered for acoustic pianos, guitars, voices, and CoreMIDI controllers.
+      </p>
+      <div class="grid-2">
+        <article class="card">
+          <div class="tag">Sight-Reading &middot; Mic &amp; CoreMIDI</div>
+          <h3>Live Mic Pitch DSP + Polyphonic MIDI</h3>
+          <p>
+            On-device pYIN pitch tracking with harmonic rejection and register profiles for single-note Piano (Treble &amp; Bass), Guitar (+1 octave written), and Voice (Soprano through Bass), plus a 5-second room-noise &amp; gain calibration meter. Connect USB-C/Lightning, BLE MIDI, or Virtual MIDI (<code>ClefDrill Virtual In</code>) for polyphonic two-hand Grand Staff chords.
+          </p>
+        </article>
+        <article class="card">
+          <div class="tag">Ear Training &middot; Local Synth</div>
+          <h3>Intervals, Chords &amp; Scale Degrees</h3>
+          <p>
+            Drill interval recognition, chord qualities and inversions, and functional scale degrees using instant local polyphonic synthesis. Answer via on-screen choices, live CoreMIDI keyboard (supporting polyphonic chords and multi-note playback), or microphone sing-back/play-back (evaluates a single monophonic target note&mdash;the prompt's final target note; polyphonic input requires MIDI)&mdash;with instant replay and retry.
+          </p>
+        </article>
+        <article class="card">
+          <div class="tag">Rhythm &middot; Bluetooth Sync</div>
+          <h3>4-Tap Bluetooth Latency Calibration</h3>
+          <p>
+            Practice simple and compound meters (4/4, 3/4, 6/8, 9/8), dotted figures, syncopation, and rests. Automatic Bluetooth route detection prompts a 4-tap latency calibration that saves an estimated per-device offset to subtract during millisecond early/late rhythm grading, paired with 1-tap Retry This Bar.
+          </p>
+        </article>
+        <article class="card">
+          <div class="tag">Adaptive Retention &middot; SM-2</div>
+          <h3>Automatic Weak-Spot Spaced Repetition</h3>
+          <p>
+            Missed intervals, chords, scale degrees, rhythms, and out-of-range staff notes are scheduled locally in an on-device SM-2 spaced-repetition database. Tap Weak Spots anytime to drill due items with the exact clef and note range restored automatically.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="screenshots">
+      <h2>Native iPhone &amp; iPad Interface</h2>
+      <p class="section-sub">
+        Captured directly from ClefDrill on 6.9-inch iPhone and 13-inch iPad displays—clean notation, live cents HUD, compound rhythm grading, and built-in offline privacy controls.
+      </p>
+      <div class="shots">
+        <figure class="shot-card">
+          <img src="./screenshots/01-home-studio.png" alt="ClefDrill Studio Home on iPhone">
+          <span>1. Studio Home (iPhone)</span>
+        </figure>
+        <figure class="shot-card">
+          <img src="./screenshots/02-sight-reading.png" alt="Live Sight-Reading with Pitch and Cents HUD">
+          <span>2. Live Sight-Reading</span>
+        </figure>
+        <figure class="shot-card">
+          <img src="./screenshots/03-ear-training.png" alt="Offline Ear Training Drill">
+          <span>3. Ear Training</span>
+        </figure>
+        <figure class="shot-card">
+          <img src="./screenshots/04-rhythm-tapback.png" alt="Bluetooth-Calibrated Rhythm Tap-Back">
+          <span>4. Rhythm Tap-Back</span>
+        </figure>
+        <figure class="shot-card">
+          <img src="./screenshots/05-summary-weakspots.png" alt="Drill Summary and SM-2 Weak Spots">
+          <span>5. SM-2 Weak Spots</span>
+        </figure>
+        <figure class="shot-card">
+          <img src="./screenshots/07-ipad-home-studio.png" alt="ClefDrill Adaptive Studio Home on 13-inch iPad">
+          <span>6. Music-Stand Studio (13&Prime; iPad)</span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="privacy">
+      <h2>Accessible &amp; Private by Architecture</h2>
+      <p class="section-sub">
+        Built with native Apple frameworks (SwiftUI, AVAudioEngine, Accelerate/vDSP, CoreMIDI, SwiftData) so nothing touches a remote server.
+      </p>
+      <div class="specs">
+        <div class="spec-item">
+          <strong>VoiceOver Accessibility Controls</strong>
+          <span>Custom rotors (Notes, Missed Notes, Answer Choices, Rhythm Beats, Drill Actions, Summary), spoken pitch/ms feedback, and direct-touch rhythm tapping.</span>
+        </div>
+        <div class="spec-item">
+          <strong>Zero Data Collected</strong>
+          <span>Zero outbound network requests, zero accounts, zero ad SDKs, zero IDFA. Raw microphone audio is analyzed in RAM only and never saved to disk.</span>
+        </div>
+        <div class="spec-item">
+          <strong>Custom Clefs, Keys &amp; Ranges</strong>
+          <span>Treble, Bass, and Grand Staff; Wait for Note or Tempo Metronome (48&ndash;160 BPM); customizable key signatures and note ranges.</span>
+        </div>
+        <div class="spec-item">
+          <strong>Support &amp; Contact</strong>
+          <span>Need help or have an accessibility suggestion? Reach out at <a href="mailto:support@appinagents.ru">support@appinagents.ru</a>.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        &copy; 2026 <strong>ClefDrill: Ear &amp; Sight Trainer</strong> (<code>ru.appinagents.clefdrill</code>).
+      </div>
+      <div class="footer-links">
+        
+        <span>App Store (Coming Soon)</span>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:support@appinagents.ru">Support: support@appinagents.ru</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

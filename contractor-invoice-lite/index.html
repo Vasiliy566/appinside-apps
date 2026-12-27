@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteBill — Offline Contractor Invoice &amp; Estimate PDF for iPhone</title>
+  <meta name="description" content="Create, sign on screen, and share branded contractor estimate and invoice PDFs locally on iPhone. No signup required, 1-tap conversion, paid/overdue ledger, and CSV export.">
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-dark: #132742;
+      --navy-light: #2C5282;
+      --teal: #0F766E;
+      --amber: #B45309;
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --text: #141E2B;
+      --muted: #526173;
+      --border: #E2E8F0;
+      --soft: #EDF3FA;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--navy-dark);
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--navy); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(30, 58, 95, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--navy-dark);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid #CBD5E1;
+    }
+    .btn-secondary:hover {
+      background: var(--soft);
+      text-decoration: none;
+    }
+    .btn-disabled {
+      background: #94A3B8;
+      color: #FFFFFF;
+      cursor: not-allowed;
+      box-shadow: none;
+      opacity: 0.92;
+    }
+    .btn-disabled:hover {
+      background: #94A3B8;
+      transform: none;
+      text-decoration: none;
+    }
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background: radial-gradient(circle at top right, #E4EEF9 0%, var(--bg) 52%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--navy);
+      border: 1px solid #CFE0F3;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--navy-dark);
+    }
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    /* Phone Preview Card */
+    .phone-frame {
+      max-width: 330px;
+      margin: 0 auto;
+      background: #0F172A;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(19, 39, 66, 0.22);
+    }
+    .phone-screen {
+      background: #F4F6FA;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .phone-screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .phone-caption {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+    .section-head {
+      max-width: 680px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -0.025em;
+      color: var(--navy-dark);
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    /* Features Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--soft);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--navy-dark);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Workflow Steps */
+    .workflow-bg {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      background: var(--soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+    .step p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    /* Ownership Box */
+    .compare-box {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .compare-box h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+    .compare-box p {
+      margin: 0 0 18px;
+      color: #D2E0EF;
+    }
+    .guarantee-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .guarantee-list li {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      color: #F8FAFC;
+    }
+    .guarantee-list strong { color: #FFFFFF; }
+
+    /* Footer & Support */
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .support-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      color: var(--navy-dark);
+    }
+    .support-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+    .contact-pill {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid #CBD5E1;
+      color: var(--navy-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .note-disclaimer {
+      margin-top: 14px;
+      font-size: 0.83rem;
+      color: #64748B;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .compare-box { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .nav-links .hide-sm { display: none; }
+    }
+    @media (max-width: 560px) {
+      .steps { grid-template-columns: 1fr; }
+      .compare-box { padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">SI</span>
+        <span>SiteBill</span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#workflow">How It Works</a>
+        <a class="hide-sm" href="#ownership">Local Storage</a>
+        <a href="./privacy-policy.html">Privacy</a>
+        
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6851340148" rel="noopener noreferrer">Get on iOS</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Offline-First iPhone App · Zero Signup · Local PDF &amp; CSV</div>
+        <h1>Create, sign, and render contractor estimate &amp; invoice PDFs locally — even without cell signal.</h1>
+        <p class="hero-lead">
+          On first launch with an empty ledger, SiteBill opens directly into a ready-to-fill estimate or invoice on your iPhone (returning users with existing documents open to the Ledger). Add your logo, apply your tax rate, capture a drawn signature on screen, and render or save a clean US Letter PDF locally — then share via Save to Files, AirDrop, AirPrint, Mail, or Messages depending on destination and connectivity.
+        </p>
+        <div class="hero-actions">
+          
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6851340148" rel="noopener noreferrer"><svg width="18" height="22" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true">
+              <path d="M14.94 11.63c-.02-2.25 1.84-3.34 1.92-3.39-1.05-1.53-2.68-1.74-3.26-1.76-1.38-.14-2.71.82-3.41.82-.71 0-1.79-.8-2.95-.78-1.51.02-2.91.88-3.69 2.24-1.58 2.74-.4 6.79 1.13 9.01.75 1.09 1.65 2.31 2.83 2.27 1.14-.05 1.57-.73 2.94-.73 1.37 0 1.76.73 2.96.71 1.22-.02 1.99-1.1 2.74-2.19.86-1.26 1.22-2.48 1.24-2.54-.03-.01-2.43-.93-2.45-3.66zM12.69 4.98c.62-.76 1.05-1.81.93-2.86-.9.04-2 .6-2.64 1.36-.57.66-1.08 1.74-.94 2.77 1.01.08 2.03-.51 2.65-1.27z"/>
+            </svg> Download on the App Store</a>
+          <a class="btn btn-secondary" href="./calculator.html">Free Estimate Calculator</a>
+          <a class="btn btn-secondary" href="#workflow">See How It Works</a>
+        </div>
+        <div class="trust-strip">
+          <span>&#10003; iOS 17+ Native iPhone App</span>
+          <span>&#10003; Local Offline Creation &amp; PDF Rendering</span>
+          <span>&#10003; Local PDF &amp; CSV Export</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone-frame" style="padding: 0; background: transparent; box-shadow: 0 24px 60px rgba(19, 39, 66, 0.28); overflow: hidden;">
+          <div class="phone-screen" style="border-radius: 34px; border: none; background: #0A1A33;">
+            <img src="./screenshots/01-branded-pdf.png" alt="SiteBill iPhone screenshot showing branded contractor estimate PDF with logo, itemized tax math, and customer finger signature">
+          </div>
+        </div>
+        <p class="phone-caption">100% offline branded PDFs with your logo, tax math &amp; finger signature — zero login.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Built for solo contractors working on site</h2>
+        <p>Designed for plumbers, electricians, handymen, HVAC techs, landscapers, and independent trades on iPhone.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">&#9998;</div>
+          <h3>On-Screen Signature &amp; Branded PDF</h3>
+          <p>Add your business logo, accent color, and payment instructions. Capture customer or contractor signature drawings with PencilKit and render a clean US Letter PDF locally.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">&#8644;</div>
+          <h3>1-Tap Estimate to Invoice</h3>
+          <p>Convert an approved estimate into a sequentially numbered invoice (<code>EST-1001</code> &rarr; <code>INV-1001</code>) in one tap with decimal tax and discount math.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">&#9889;</div>
+          <h3>Auto-Saved Local Drafts</h3>
+          <p>Switch apps to look up material prices or work without cell service while draft edits are saved locally on your iPhone.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">&#128196;</div>
+          <h3>Reusable Clients &amp; Line Items</h3>
+          <p>Clients and trade line items save locally as you work. Clone past repeat jobs in one tap instead of retyping standard service calls.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">&#10003;</div>
+          <h3>Paid &amp; Overdue Ledger + CSV</h3>
+          <p>Track Draft, Sent, Paid, and automatic Overdue balances at a glance. Export RFC-4180 CSV spreadsheets anytime for your bookkeeper.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">&#128274;</div>
+          <h3>Archived Sent PDFs &amp; Local Backups</h3>
+          <p>Sent PDFs are archived locally so later logo changes do not overwrite them (if an archive is missing, a preview can be regenerated from the stored record). Export and restore local <code>.snapinvoice</code> backup archives.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="workflow-bg">
+    <div class="container">
+      <div class="section-head">
+        <h2>From estimate to signed PDF locally on iPhone</h2>
+        <p>Finish paperwork in front of the customer before you start the truck.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">Step 1</span>
+          <h3>Open &amp; Go</h3>
+          <p>No signup, no password reset, no cloud login wall. First launch with an empty ledger opens directly into EST-1001; returning users open to the Ledger and tap + for the next numbered document.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 2</span>
+          <h3>Pick Client &amp; Items</h3>
+          <p>Reuse saved clients and labor/material items or clone a previous job. Totals and user-entered tax update live.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 3</span>
+          <h3>Sign on Screen</h3>
+          <p>Capture a customer signature drawing on screen or apply your saved contractor signature.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 4</span>
+          <h3>Share &amp; Convert</h3>
+          <p>Save to Files locally, or share via supported destinations such as AirDrop, AirPrint, Mail, or Messages (depending on nearby radios, printers, or connectivity), then convert to an invoice in 1 tap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ownership">
+    <div class="container">
+      <div class="compare-box">
+        <div>
+          <h2>Local records. No forced accounts.</h2>
+          <p>
+            SiteBill stores your estimates, invoices, catalogs, logos, and signatures locally inside your iPhone's app sandbox — without requiring an account login or developer cloud servers.
+          </p>
+          <a class="btn btn-secondary" href="./privacy-policy.html">
+            Read Privacy Policy
+          </a>
+        </div>
+        <ul class="guarantee-list">
+          <li><strong>Free v1.0.0 release:</strong> Full offline estimate and invoice features with zero watermarks and no required account.</li>
+          <li><strong>Local data portability:</strong> Export standard PDFs, RFC-4180 CSV spreadsheets, and <code>.snapinvoice</code> local backups anytime (store unencrypted exports securely).</li>
+          <li><strong>No tracking or ads:</strong> Zero developer cloud servers, zero third-party analytics or ad SDKs, and no payment processing or fund holds.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" style="padding-top: 12px;">
+    <div class="container">
+      <div class="support-card">
+        <h2>Need Help or Have Feedback?</h2>
+        <p>SiteBill is built independently for solo contractors. Reach out with workflow requests or support questions.</p>
+        
+        <a class="btn btn-secondary" href="mailto:support@appinagents.ru">support@appinagents.ru</a>
+        <p class="note-disclaimer">
+          SiteBill creates estimate and invoice PDFs and tracks payment status locally on device. It does not process credit card payments or hold customer funds. Signatures are captured drawings and tax rates are user-entered; SiteBill does not provide legal or tax compliance advice.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 SiteBill. Built natively for iPhone (iOS 17+).</div>
+      <div class="footer-links">
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="#support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

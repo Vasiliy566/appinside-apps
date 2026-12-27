@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LensPrompt — Offline-First Voice-Follow Teleprompter for iPhone</title>
+  <meta name="description" content="Paste or import a script and record lens-aligned, on-device English (en_US) voice-follow video up to 4K 60fps with USB-C and Bluetooth mic route monitoring, ad-lib recovery, Manual WPM fallback, and watermark-free export to Photos." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #121929;
+      --surface-2: #182238;
+      --border: #25334f;
+      --text: #f3f6ff;
+      --muted: #9eb0cf;
+      --amber: #ff9f1c;
+      --amber-soft: rgba(255, 159, 28, 0.14);
+      --green: #34d399;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #17233d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      padding: 68px 0 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 44px 0 36px; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(255, 159, 28, 0.35);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 560px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: var(--amber);
+      color: #11141c;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 10px 30px rgba(255, 159, 28, 0.25);
+    }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .btn-secondary:hover { text-decoration: none; border-color: #3f5580; }
+    .sub-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    /* Illustrative Studio HUD Preview (pure CSS/HTML, zero external assets) */
+    .phone-wrap {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .phone {
+      background: #060911;
+      border: 2px solid #2b3852;
+      border-radius: 38px;
+      padding: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .mockup-caption {
+      margin: 10px 4px 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .island {
+      width: 96px;
+      height: 22px;
+      background: #000;
+      border-radius: 999px;
+      margin: 2px auto 10px;
+    }
+    .prompter-box {
+      background: rgba(15, 22, 36, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.65);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .spoken { color: rgba(255, 255, 255, 0.38); }
+    .active-word {
+      color: #ffd647;
+      background: rgba(255, 159, 28, 0.28);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .hud-chips {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 5px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .vu-track {
+      width: 44px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      display: inline-block;
+    }
+    .vu-fill {
+      width: 68%;
+      height: 100%;
+      background: var(--green);
+      display: block;
+    }
+    .phone-viewfinder {
+      height: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 10px;
+      background: linear-gradient(180deg, rgba(20, 30, 50, 0.1), rgba(10, 15, 26, 0.9));
+      border-radius: 16px;
+      margin-top: 10px;
+    }
+    .shutter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 18px;
+    }
+    .shutter {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shutter-inner {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #ef4444;
+    }
+    .mini-lbl { font-size: 11px; color: var(--muted); }
+    section.block {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    h2 {
+      font-size: 28px;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 680px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .privacy-banner {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .privacy-banner p { margin: 6px 0 0; color: var(--muted); max-width: 640px; }
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 28px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .owner-placeholder {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--amber);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <img src="./assets/AppIcon-1024.png" alt="LensPrompt icon" />
+        <span>LensPrompt</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="#support">Support</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="pill">iPhone &middot; iOS 18+ &middot; English (en_US) Voice-Follow &amp; Manual WPM</div>
+        <h1>Speak naturally. Stay locked on the lens.</h1>
+        <p class="lead">
+          Paste or import a script and record lens-aligned, on-device voice-follow video up to 4K 60fps &mdash; with ad-lib pause &amp; recovery, live USB-C and Bluetooth mic route &amp; dBFS monitoring, local Take Vault staging, and watermark-free export to Photos.
+        </p>
+        <div class="cta-row">
+          
+          <a class="btn-primary" href="#features">Explore Features</a>
+          <a class="btn-secondary" href="./privacy-policy.html">Read Privacy Policy</a>
+        </div>
+        <p class="sub-note">
+          No account required &middot; No watermarks &middot; No developer cloud servers &middot; App Store release pending review
+        </p>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone" aria-label="Illustrative LensPrompt Studio HUD layout">
+          <div class="island"></div>
+          <div class="prompter-box">
+            <span class="spoken">Look directly into the camera lens right above these words. LensPrompt follows</span>
+            <span class="active-word">your</span>
+            <span>voice on-device, pauses cleanly whenever you take a breath or add an unscripted thought&hellip;</span>
+          </div>
+          <div class="hud-chips">
+            <span class="chip"><span class="dot-green"></span>Voice-Follow Active</span>
+            <span class="chip">Front &middot; 4K60</span>
+          </div>
+          <div class="hud-chips">
+            <span class="chip">USB-C: External Mic <span class="vu-track"><span class="vu-fill"></span></span></span>
+            <span class="chip" style="color: var(--green);">Offline Voice OK</span>
+          </div>
+          <div class="phone-viewfinder">
+            <div class="shutter-row">
+              <span class="mini-lbl">Rear</span>
+              <span class="mini-lbl">Prompt</span>
+              <div class="shutter"><div class="shutter-inner"></div></div>
+              <span class="mini-lbl">Top</span>
+              <span class="mini-lbl">Vault</span>
+            </div>
+          </div>
+        </div>
+        <p class="mockup-caption">Illustrative Studio HUD layout reflecting v1.0 interface labels.</p>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <h2>Built for real solo recordings</h2>
+      <p class="section-sub">
+        Designed around the practical failure modes that interrupt long iPhone takes &mdash; without developer accounts, watermarks, or cloud lock-in.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>On-Device Voice-Follow (en_US) &amp; Manual WPM</h3>
+          <p>
+            English (<code>en_US</code> or system-equivalent) on-device speech alignment follows your spoken words, pauses during breaths or ad-libs, resists jumping to repeated phrases, and includes offline Manual WPM auto-scroll at any time.
+          </p>
+        </div>
+        <div class="card">
+          <h3>USB-C &amp; Bluetooth Mic Route &amp; Meter</h3>
+          <p>
+            Pick your audio input &mdash; USB-C wireless receiver, Bluetooth microphone, wired headset, or built-in mic &mdash; inside Camera &amp; Audio. A single timestamped audio source feeds recording and local speech tracking, with a live route badge and dBFS VU meter on the viewfinder.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Front &amp; Rear Capture up to 4K 60fps</h3>
+          <p>
+            Record with front or rear cameras in 4K or 1080p at 24, 30, or 60 fps where supported by your iPhone, with tap-to-focus, AE/AF lock, and optionally mirrored USB-C HDMI or wireless AirPlay external prompter output for rear-lens filming.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Take Vault &amp; Watermark-Free Photos Export</h3>
+          <p>
+            Completed playable recordings are validated and staged locally on Stop, playable interrupted takes can be recovered on relaunch (corrupt/empty fragments and verified orphans are discarded), and failed or denied Photos exports remain staged for retry. After a confirmed Photos save, LensPrompt attempts to clean up local temp files and alerts you if cleanup fails.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Paste or Import Without Friction</h3>
+          <p>
+            Paste straight from clipboard or import <code>.txt</code>, <code>.md</code>, and <code>.rtf</code> files via the iOS Files picker (including files stored in cloud Files providers when fetched by iOS). Create, edit, and delete scripts locally anytime with zero login wall.
+          </p>
+        </div>
+        <div class="card">
+          <h3>No Subscriptions. No Developer Cloud.</h3>
+          <p>
+            No account creation, no developer servers, no third-party tracking SDKs, and no watermarked exports. Scripts and staged files stay inside the app sandbox (subject to your iOS backup, Files, AirPlay, and iCloud Photos settings).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="workflow">
+      <h2>From script to Photos in 4 steps</h2>
+      <p class="section-sub">Open directly into the studio viewfinder &mdash; zero onboarding maze.</p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Paste or Import</h3>
+          <p>Tap Paste Script, import a <code>.txt</code>/<code>.md</code>/<code>.rtf</code> file via Files, or try the preloaded 20-second English calibration script.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Check Mic &amp; Lens</h3>
+          <p>Confirm your active audio route indicator, live dBFS level bar, and 4K/1080p format chip at a glance.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Speak or Use Manual WPM</h3>
+          <p>Tap Record. Text scrolls beside your lens with on-device English voice-follow (pausing on ad-libs) or steady Manual WPM scrolling.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Save to Photos</h3>
+          <p>Tap Stop to stage in Take Vault, then Save to Photos for watermark-free QuickTime export and local temp-file cleanup after confirmation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="privacy-banner">
+        <div>
+          <h2 style="margin:0;">No Developer Servers. Data Not Collected.</h2>
+          <p>
+            LensPrompt runs without developer servers, accounts, ads, or analytics uploads. Read our full technical breakdown of local sandbox files, Photos MOV export metadata, iOS system services (iCloud Backup, Files, AirPlay, iCloud Photos), and Apple Required Reason APIs.
+          </p>
+        </div>
+        <a class="btn-secondary" href="./privacy-policy.html">Inspect Privacy Policy &rarr;</a>
+      </div>
+    </section>
+
+    <section class="block" id="support">
+      <h2>Support &amp; Requirements</h2>
+      <p class="section-sub">
+        Requires iPhone running iOS 18.0 or later. 4K 60fps availability depends on iPhone camera hardware. Voice-follow targets English (<code>en_US</code> or system-equivalent English locale): on iOS 26.0+, continuous on-device <code>SpeechAnalyzer</code> requires Apple's local English speech model (initial download via Apple's <code>AssetInventory</code> may require a network connection; once installed, tracking runs offline). On iOS 18&ndash;25 &mdash; or on iOS 26+ if <code>SpeechAnalyzer</code> is unavailable or fails to start &mdash; LensPrompt falls back to on-device <code>SFSpeechRecognizer</code> (requires Speech Recognition permission and device support for on-device <code>en_US</code> recognition). Manual WPM auto-scroll works offline on any supported iPhone.
+      </p>
+      <p>
+        Need help or want to report a hardware edge case? Contact support:
+        
+        <a href="mailto:support@appinagents.ru">support@appinagents.ru</a>
+      </p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 LensPrompt. All rights reserved.</span>
+      <span>
+        <a href="./privacy-policy.html">Privacy Policy</a> &middot;
+        <a href="#support">Support</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

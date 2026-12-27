@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — SiteBill</title>
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-dark: #142843;
+      --text: #1B2430;
+      --muted: #526072;
+      --bg: #F6F8FB;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --accent-soft: #EEF4FA;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: #D7E4F2;
+      font-size: 1rem;
+    }
+    main {
+      padding: 32px 20px 64px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 2px 10px rgba(20, 40, 67, 0.04);
+    }
+    .summary-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+    .summary-box strong {
+      color: var(--navy-dark);
+    }
+    h2 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin: 28px 0 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    h2:first-of-type {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+    p, li {
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .meta {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    a {
+      color: var(--navy);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0 20px 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Privacy Policy</h1>
+      <p>SiteBill — Offline Contractor Invoice &amp; Estimate PDF (iOS) · Effective Date: December 23, 2026</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="card">
+        <div class="summary-box">
+          <strong>Plain-English Summary:</strong> SiteBill is designed for local, offline-first estimate and invoice creation on your iPhone. No account signup is required, we do not operate developer cloud servers for your documents, we do not display ads, we do not track you across apps or websites, and we do not collect or transmit your business, client, invoice, logo, or signature data to developer servers.
+        </div>
+
+        <h2>1. Data Stored Locally on Your Device</h2>
+        <p>Data created or imported in SiteBill is stored locally inside the standard iOS app sandbox:</p>
+        <ul>
+          <li><strong>Business &amp; Billing Records (SwiftData):</strong> Your business profile, contact details, saved clients, saved line items, estimates, invoices, line-item calculations, payment terms, sequential document numbers, and payment statuses (Draft, Sent, Paid, Overdue).</li>
+          <li><strong>Local Visual &amp; PDF Assets (Application Support):</strong> Any business logo you select (converted to local PNG), on-screen signatures drawn with PencilKit (stored as drawing data and rendered PNG images), and archived PDF copies of sent documents.</li>
+          <li><strong>App Preferences &amp; Rolling Local Diagnostic Log (UserDefaults):</strong> Basic on-device state (first-launch status and install date) plus a rolling local log capped at 500 entries covering four lifecycle event names (<code>install_open</code>, <code>first_success_action</code>, <code>repeat_action</code>, <code>limit_hit</code>). Each local entry records non-personal fields such as timestamp, install date / days since install, elapsed time to first PDF export (<code>time_to_value_ms</code>), document or action type, offline status flag, logo and signature presence flags, counts (draft count, line-item count, total documents, converted count), and any limit outcome. No client names, business names, dollar amounts, addresses, signatures, or PDF contents are recorded in this log, and it is not transmitted to developer servers.</li>
+          <li><strong>Temporary Sandbox Files:</strong> When you preview, share, or export a PDF, CSV spreadsheet, or <code>.snapinvoice</code> backup archive, SiteBill writes a temporary copy in the iOS app temporary directory. The app does not guarantee immediate deletion of temporary files; iOS purges temporary sandbox storage according to system lifecycle policies or when the app is deleted.</li>
+        </ul>
+
+        <h2>2. No Cloud Servers, No Accounts, No Third-Party SDKs</h2>
+        <ul>
+          <li>SiteBill does not require account registration, email login, or developer cloud sync.</li>
+          <li>SiteBill contains zero third-party advertising SDKs, external analytics SDKs, crash-reporting SDKs, or social trackers.</li>
+          <li>SiteBill does not access Apple's Advertising Identifier (IDFA) and does not track you across other companies' apps or websites.</li>
+          <li>SiteBill uses Apple's local <code>NWPathMonitor</code> to detect network path availability to display offline status inside the app and to record the offline status flag in local <code>install_open</code> and <code>first_success_action</code> diagnostic entries (described in Section 1). This check makes no outbound requests and transmits nothing to developer servers.</li>
+          <li>Opening an external hosted web page (such as a hosted version of this Privacy Policy or the Support section) connects your browser to that web host, which may record standard web server access logs. These static pages include no third-party analytics or ad scripts.</li>
+        </ul>
+
+        <h2>3. Photos &amp; Files Document Providers</h2>
+        <ul>
+          <li><strong>Business Logo Picker (<code>PhotosPicker</code>):</strong> If you choose a business logo, SiteBill uses Apple's privacy-preserving system photo picker and receives access solely to the specific image you pick, converting it into a local PNG inside the app sandbox. Broad Photo Library permission is not requested.</li>
+          <li><strong>Backup Import (iOS Files Picker):</strong> Restoring a backup in Settings uses the standard iOS document picker. After reading the selected file, SiteBill displays a summary and asks for explicit confirmation before replacing existing local records and assets.</li>
+          <li><strong>Cloud-Backed Providers:</strong> If you select a logo from iCloud Photos or import a <code>.snapinvoice</code> file from iCloud Drive or a third-party cloud document provider configured in iOS Files, iOS or that provider may fetch the selected file over the network under that provider's terms.</li>
+        </ul>
+
+        <h2>4. Sharing, Unencrypted Exports &amp; Local Backups</h2>
+        <ul>
+          <li><strong>User-Initiated Sharing:</strong> SiteBill creates PDF documents, RFC-4180 CSV spreadsheets, and <code>.snapinvoice</code> backup archives on your device. Files leave the app when you share or export them through the native iOS Share Sheet (for example: AirDrop, Save to Files, AirPrint, Mail, or Messages). Destinations you select may transmit files over networks and process them under their own privacy policies.</li>
+          <li><strong>No App-Level Encryption on Exports:</strong> Exported PDFs and CSV spreadsheets are standard unencrypted files. A <code>.snapinvoice</code> backup archive contains your SwiftData records, logos, signature drawings and PNG images, and archived PDFs (when present); it is compressed and checksummed for integrity, <strong>without app-level encryption</strong>. Protect exported files, store backups in trusted locations, and verify recipients before sharing.</li>
+        </ul>
+
+        <h2>5. In-App Purchases (v1.0.0 Free Release)</h2>
+        <p>SiteBill v1.0.0 is distributed free of charge with all core features available locally and no active In-App Purchases. StoreKit product queries, entitlement checks, and transaction listeners do not run in the v1.0.0 free release. If a future version adds optional Apple In-App Purchases, this Privacy Policy and the App Store privacy details will be updated prior to that release.</p>
+
+        <h2>6. iOS Device Backups</h2>
+        <p>If iCloud Backup or computer backups are enabled in your iPhone Settings, iOS may include SiteBill's local sandbox data in your personal device backups independently of whether you export or share files from the app. Those system backups are controlled by you and Apple under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>.</p>
+
+        <h2>7. Data Retention &amp; Deletion Scope</h2>
+        <p>Because SiteBill does not store your business records on developer servers, deletion is managed on your device and in any destinations where you chose to save or send copies:</p>
+        <ul>
+          <li><strong>In-App Editing &amp; Deletion:</strong> You can delete individual clients, catalog items, logos, signatures, or documents inside SiteBill. Note that deleting a saved client or catalog item does <strong>not</strong> erase snapshots already recorded inside existing estimates or invoices.</li>
+          <li><strong>App Deletion:</strong> Deleting SiteBill from your iPhone removes its local app sandbox container (SwiftData database, Application Support logos/signatures/PDFs, temporary sandbox files, and UserDefaults preferences/counters).</li>
+          <li><strong>Copies Outside the App Container:</strong> Deleting the app does <strong>not</strong> automatically delete PDFs, CSVs, or <code>.snapinvoice</code> archives you previously saved to Files or shared via AirDrop, Mail, Messages, or other apps, nor does it remove copies already included in iOS iCloud or computer backups. Delete exported files directly in the Files app or target apps, and manage iOS backups in your Apple device Settings.</li>
+        </ul>
+
+        <h2>8. Children's Privacy</h2>
+        <p>SiteBill is a general-purpose business utility for contractors and self-employed tradespeople. We do not knowingly collect personal information from anyone, including children under 13.</p>
+
+        <h2>9. Changes to This Policy</h2>
+        <p>If a future version of SiteBill introduces optional cloud sync, external telemetry, In-App Purchases, or new network features, we will update this Privacy Policy, the bundled in-app Privacy Policy, and our App Store Privacy details before releasing that update.</p>
+
+        <h2>10. Contact</h2>
+        
+        <p>Questions about this Privacy Policy? Contact support at: <a href="mailto:support@appinagents.ru">support@appinagents.ru</a></p>
+
+        <p class="meta">
+          <a href="./">&larr; Back to SiteBill Home</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 SiteBill. Offline-first iOS invoicing for solo contractors.
+  </footer>
+</body>
+</html>

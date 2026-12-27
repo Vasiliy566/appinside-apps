@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CullShot — On-Device iPhone Duplicate, Blurry &amp; Best Shot Photo Cleaner</title>
+  <meta name="description" content="Group similar retakes, duplicates, and blurry iPhone photos 100% on-device. Verify the sharpest eyes-open Best Shot with aligned face crops and swipe away clutter—zero ads, zero weekly traps.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #007aff;
+      --primary-dark: #005ecb;
+      --indigo: #4338ca;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #090d16;
+        --surface: #121826;
+        --surface-alt: #1a2236;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #232f46;
+        --primary: #3b82f6;
+        --primary-dark: #2563eb;
+        --indigo: #818cf8;
+        --green: #4ade80;
+        --green-soft: #0f2e1d;
+        --amber: #fbbf24;
+        --amber-soft: #2e2108;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #007aff, #4338ca);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 16px rgba(0, 122, 255, 0.28);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 68px 0 56px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.12;
+      margin: 0 auto 18px;
+      max-width: 780px;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 122, 255, 0.28);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { transform: translateY(-1px); }
+    .subnote {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .placeholder-note {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    section { padding: 48px 0; }
+    .section-title {
+      text-align: center;
+      margin: 0 0 10px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 34px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--indigo);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    .trust-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .trust-box h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .trust-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .trust-box li { margin-bottom: 6px; }
+
+    footer {
+      margin-top: 32px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">CS</span>
+        <span>CullShot</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">100% On-Device · Zero Ads · Zero Weekly Traps</div>
+      <h1>Keep the sharpest eyes-open shot. Swipe away the rest.</h1>
+      <p>
+        CullShot groups exact duplicates, ordinary similar retakes, and blurry iPhone photos locally on your device—with aligned face crops, honest uncertainty flags, local SQLite checkpoints, and user-confirmed deletion to Apple Photos → Recently Deleted (typically up to 30 days unless permanently emptied).
+      </p>
+      <div class="cta-row">
+        
+        <span class="btn btn-primary" aria-disabled="true" style="opacity:0.75;cursor:default">Coming Soon on the App Store</span>
+        <a class="btn btn-secondary" href="./privacy-policy.html">Read Privacy Policy</a>
+      </div>
+      <div class="subnote">Requires iPhone with iOS 17 or later · Works with Full or Selected Photos access · No account required</div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Built to Fix Every Annoyance of Photo Cleaners</h2>
+      <p class="section-subtitle">
+        No forced logins, no video ads before deleting, no $10/week traps, and no lost progress when you close the app.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag">Verifiable Best Shot</span>
+          <h3>Aligned Face Crops &amp; Eyes-Open Scoring</h3>
+          <p>
+            Compare faces side-by-side in one glance and inspect every person in group shots (Worst Eye &amp; Face 1…N). Eye openness is scored separately from lighting quality, and glasses glare, motion, or profile angles clearly show <strong>Uncertain — check eyes</strong>.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Duplicates, Retakes &amp; Blur</span>
+          <h3>Beyond Basic Exact Duplicates</h3>
+          <p>
+            Finds exact and near duplicates, groups ordinary non-Burst similar retakes using Apple Vision feature prints, and collects out-of-focus or motion-blurred photos into a fast swipeable Blurry queue.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Pause &amp; Resume</span>
+          <h3>Recent-First Streaming + SQLite Checkpoints</h3>
+          <p>
+            Start cleaning recent groups as they finish scanning without waiting for a full-library index. When local checkpoint storage is available, you can close the app and resume on the next unreviewed group (under critically low free space below ~10 MB or if SQLite cannot open, checkpoint writes may be skipped or stay in memory for that session). Low-Storage Safe Mode keeps memory tight with zero temporary image files on disk.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Zero Regret</span>
+          <h3>Locked Keeper &amp; Recently Deleted Recovery</h3>
+          <p>
+            In duplicate and similar groups, your Best Shot stays locked by default and is revalidated against your live Photos library before deletion while locked (unless you manually unlock it; Blurry Photos batches have no locked keeper). Tap any photo for full-resolution upright zoom, undo up to the last 40 actions per group in your current session before confirming deletion, and rely on Apple Photos → Recently Deleted (up to 30 days unless permanently emptied earlier).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2 class="section-title">Clean Your Camera Roll in 4 Simple Steps</h2>
+      <p class="section-subtitle">Zero onboarding quizzes. Zero login walls. Straight to your first cleanup group.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Tap Scan &amp; Clean Photos</h3>
+          <p>Grant Full or Selected Photos access. iCloud-only photos are cleanly skipped instead of scoring blurry cloud thumbnails.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Verify the Best Shot</h3>
+          <p>Check aligned face crops, sharpness badges, or tap for full-res zoom. Override the Best Shot with one tap.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Swipe or Tap Clutter</h3>
+          <p>Swipe left to Trash, right to Keep, or use quick buttons with in-session Undo (last 40 actions per group) before confirming deletion.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Confirm Safe Delete</h3>
+          <p>See estimated space savings (~MB est.) and confirm Apple's native prompt to move clutter to Recently Deleted (up to 30 days unless permanently cleared).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="trust-box">
+        <div>
+          <h3>100% On-Device Privacy Guarantee</h3>
+          <ul>
+            <li>CullShot never uploads or transmits your photos or metadata to any server (iCloud Photos or iOS device backups you enable remain managed by Apple in iOS Settings).</li>
+            <li>Zero ad SDKs, zero third-party analytics, and zero IDFA tracking.</li>
+            <li>Checkpoints and zero-PII local counters stay inside your iPhone's sandboxed app container (<code>Library/Application Support/PhotoCull/</code> or <code>tmp/PhotoCull/</code> fallback). CullShot requests on a best-effort basis that iOS exclude these files from iCloud/system device backups (<code>isExcludedFromBackup = true</code>), though iOS makes the final backup decision, and uninstalling CullShot removes only the local device container without erasing any prior system backups.</li>
+            <li>No UserDefaults keys and zero temporary image files written to disk.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Honest Support &amp; Pricing</h3>
+          <ul>
+            <li>Zero ads and zero weekly auto-renewing subscription traps.</li>
+            <li>Version 1.0 launches completely free with no active paywall.</li>
+            <li>If iCloud Photos is enabled on your iPhone, deletions you confirm sync via Apple Photos across your devices.</li>
+            <li>Need help? Email <a href="mailto:support@appinagents.ru">support@appinagents.ru</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 CullShot · Native iOS App (<code>ru.appinagents.cullshot</code>)</div>
+      <div>
+        <a href="./privacy-policy.html">Privacy Policy</a> ·
+        <a href="mailto:support@appinagents.ru">Support (support@appinagents.ru)</a> ·
+        <span>App Store (Coming Soon)</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

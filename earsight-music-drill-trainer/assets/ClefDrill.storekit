@@ -1,0 +1,38 @@
+{
+  "identifier" : "A1B2C3D4-CLEF-4000-8000-000000000001",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "12.99",
+      "familyShareable" : true,
+      "internalID" : "CLEFDRILL_LIFETIME_001",
+      "localizations" : [
+        {
+          "description" : "Unlock unlimited offline sight-reading, ear training, Bluetooth-calibrated rhythm tap-back, and SM-2 weak-spot spaced repetition forever with one payment.",
+          "displayName" : "ClefDrill Lifetime Unlock",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "ru.appinagents.clefdrill.lifetime",
+      "referenceName" : "ClefDrill Lifetime Unlock",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Clean CSS &amp; Asset Inspector</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --good: #34d399;
+        --warn: #fbbf24;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px 20px 72px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      header {
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+        line-height: 1.2;
+      }
+      .meta {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .summary-box {
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin: 24px 0 32px;
+      }
+      .summary-box strong {
+        color: var(--good);
+      }
+      .notice-box {
+        background: rgba(251, 191, 36, 0.08);
+        border: 1px solid rgba(251, 191, 36, 0.35);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin: 16px 0 20px;
+        font-size: 14px;
+        color: #e2e8f0;
+      }
+      .notice-box strong {
+        color: var(--warn);
+      }
+      h2 {
+        margin: 32px 0 12px;
+        font-size: 19px;
+        color: #ffffff;
+      }
+      p {
+        margin: 0 0 14px;
+        color: #cbd5e1;
+      }
+      ul {
+        margin: 0 0 16px;
+        padding-left: 22px;
+        color: #cbd5e1;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 1px 6px;
+        color: #e2e8f0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 20px;
+        font-size: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        color: #f8fafc;
+        background: rgba(15, 23, 42, 0.6);
+        font-weight: 600;
+      }
+      td {
+        color: #cbd5e1;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      footer {
+        margin-top: 44px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">Privacy Policy</div>
+        <h1>Clean CSS &amp; Asset Inspector</h1>
+        <p class="meta">
+          Effective Date: December 23, 2026 &middot; Extension Version: 1.0.0 &middot;
+          <a href="./">Back to Overview</a>
+        </p>
+      </header>
+
+      <section class="summary-box">
+        <p style="margin: 0">
+          <strong>Plain-English Summary:</strong> Clean CSS &amp; Asset Inspector performs style
+          inspection, design-token extraction, and ZIP archive assembly <strong>locally in your browser</strong>.
+          It requires <strong>no account or signup</strong>, runs <strong>no background content scripts on sites you visit</strong>,
+          and sends <strong>zero analytics, telemetry, or browsing data to the developer</strong>.
+          When you explicitly click <em>Export Page Pack</em> or <em>Retry Missing</em>, your
+          browser makes direct <strong>HTTPS-only</strong> network requests to the inspected website's
+          origin and its referenced asset/CDN servers to fetch the files you chose to package (see
+          Section 3 for exact network details).
+        </p>
+      </section>
+
+      <h2>1. Data the Developer Does Not Collect</h2>
+      <p>
+        We do not operate a backend server for this extension, and we do not collect, receive,
+        store on remote servers, sell, or share your personal or browsing data. Specifically, the
+        developer does <strong>not</strong> receive or collect:
+      </p>
+      <ul>
+        <li>Personally identifiable information (name, email, address, payment info, or account IDs).</li>
+        <li>Your browsing history, visited URLs, page contents, DOM snapshots, or exported CSS/assets.</li>
+        <li>Telemetry, crash reports, analytics beacons, IP addresses, or device fingerprints.</li>
+        <li>
+          Clipboard contents — the extension <strong>never reads</strong> your clipboard. It writes
+          to your clipboard only when you explicitly click <strong>Copy CSS</strong>,
+          <strong>Copy Tailwind</strong>, or a <strong>palette color HEX swatch</strong> inside the
+          export drawer.
+        </li>
+      </ul>
+      <p>
+        Note: While the developer receives zero data, triggering an asset export causes your browser
+        to request referenced HTTPS files directly from the inspected webpage's host and its CDNs, as
+        disclosed in Section 3 below.
+      </p>
+
+      <h2>2. Local Webpage Processing &amp; What Is Written to Exported ZIPs</h2>
+      <p>
+        Clean CSS &amp; Asset Inspector uses Chrome's least-privilege <code>activeTab</code> model
+        on supported webpages (<code>http://</code> and <code>https://</code>; restricted browser
+        pages such as <code>chrome://</code> and the Chrome Web Store cannot be inspected). The
+        inspector script is injected into a tab <strong>only when you click the toolbar icon</strong>
+        and unmounts cleanly when you press <code>Esc</code> or click the close button.
+      </p>
+      <ul>
+        <li>
+          <strong>Hover Inspection &amp; Code/Color Copy:</strong> Reading element geometry,
+          computed CSS styles, typography, WCAG contrast, and generating Clean CSS, Tailwind
+          utilities, or HEX swatches happens entirely in memory inside the active tab on both
+          <code>http://</code> and <code>https://</code> pages with <strong>zero network requests</strong>
+          from the extension.
+        </li>
+        <li>
+          <strong>Local Page Pack ZIP Export:</strong> When you click <em>Export Page Pack</em>, the
+          extension inspects the active tab's DOM and stylesheets, fetches referenced
+          <code>https://</code> assets (Section 3; inline SVGs, <code>data:</code> URIs, local
+          <code>blob:</code> URLs, palettes, and tokens are packaged locally without network calls,
+          while plaintext <code>http://</code> asset downloads are skipped with reason
+          <code>insecure_http_blocked</code>), assembles a local ZIP archive in memory (bounded at
+          10 MB per file and 50 MB total), and saves it to your computer via Chrome's Downloads API.
+        </li>
+        <li>
+          <strong>Metadata Written Inside the ZIP (Query, Fragment &amp; Inline <code>data:</code> Sanitized):</strong> To
+          reduce unnecessary exposure of sensitive tokens or query parameters in exported archives,
+          network URLs written to ZIP metadata are sanitized to <strong>origin and path only</strong>
+          (embedded credentials, query strings, and URL fragments are stripped, except SVG symbol
+          fragment IDs on inline <code>&lt;symbol&gt;</code> entries and missing external SVG sprite
+          symbol notices), and inline <code>data:</code> URIs are replaced in metadata and
+          deduplicated aliases with deterministic opaque identifiers
+          (<code>inline-data:&lt;hash&gt;</code>) while saving the decoded asset file itself in the
+          ZIP:
+          <ul>
+            <li>
+              <code>manifest-report.json</code>, <code>README.txt</code>, and
+              <code>tokens/tokens.json</code> include the sanitized page URL (origin and path),
+              <strong>page title</strong>, and <strong>export timestamp</strong>.
+            </li>
+            <li>
+              <code>tokens/tokens.css</code> includes <strong>only</strong> the sanitized page URL
+              (origin and path) in a single top CSS comment — it does <strong>not</strong> include
+              the page title or export timestamp.
+            </li>
+            <li>
+              <code>manifest-report.json</code> and <code>fonts/fonts.json</code> record sanitized
+              asset/font URLs (origin and path), opaque asset/stylesheet/font and inline
+              <code>data:</code> identifiers (<code>inline-data:&lt;hash&gt;</code>, never embedding
+              raw <code>data:</code> payloads, query strings, fragments, or credentials),
+              deduplicated aliases, omitted URLs, and safe fixed error category descriptions (raw
+              browser fetch error messages, HTTP <code>statusText</code>, credentials, and query
+              strings are never written to <code>omitted[].detail</code>).
+            </li>
+            <li>
+              The downloaded filename includes the page's hostname (for example,
+              <code>clean-pack-example.com-2026-12-23.zip</code>).
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="notice-box">
+        <strong>Review Before Sharing &amp; Asset Licensing:</strong> Even though query parameters
+        and fragments are stripped from exported metadata, ZIP files still contain the page URL
+        origin/path, page title, hostname, and sanitized asset paths (and fetched SVG/asset content).
+        Review any archive before sharing it with others. Export and reuse only assets you have
+        permission to use — downloading fonts and images does not grant a license.
+      </div>
+
+      <h2>3. Exact Network Behavior &amp; Third-Party Asset Hosts</h2>
+      <p>
+        Clean CSS &amp; Asset Inspector never contacts a developer server or third-party analytics
+        endpoint. Network requests occur <strong>only</strong> when you explicitly click
+        <em>Export Page Pack</em> or <em>Retry Missing</em>, solely to retrieve referenced
+        <code>https://</code> assets from the active page (images, favicons/icons, external SVG
+        sprites, nested SVG <code>&lt;image&gt;</code> assets, cross-origin stylesheets for
+        <code>@font-face</code> discovery, and webfont files):
+      </p>
+      <ul>
+        <li>
+          <strong>HTTPS-Only Policy, Credential Blocking &amp; Redirect Protection (Both Download Paths):</strong> To
+          prevent sending private URL parameters, embedded credentials, or session cookies over
+          plaintext HTTP or leaking credentials through browser fetch errors, both same-origin and
+          cross-origin download paths reject <code>http://</code> URLs (reported as
+          <code>insecure_http_blocked</code>) and URLs containing embedded credentials
+          (<code>username:password@</code>, reported as <code>unsupported_scheme</code>) before
+          calling <code>fetch()</code>, and use <code>redirect: "manual"</code>. Any opaque browser
+          redirect (where the browser hides the redirect target so HTTPS cannot be verified),
+          non-HTTPS redirect, redirect to a credentialed URL, or cross-origin redirect from a
+          same-origin fetch is blocked before following it.
+        </li>
+        <li>
+          <strong>Recipients &amp; Standard Request Visibility:</strong> Every permitted HTTPS asset
+          fetch goes directly from your browser to the inspected website's origin or its referenced
+          asset/CDN hosts. Those destination servers receive standard HTTPS browser requests —
+          including your network IP address, the requested resource path and query parameters (over
+          encrypted TLS), and standard browser request headers — and may log requests under their
+          own privacy policies.
+        </li>
+        <li>
+          <strong>Same-Origin Assets (Active Tab):</strong> Assets hosted on the inspected page's
+          own <code>https://</code> origin (or local <code>blob:</code> URLs) are fetched inside the
+          active tab using <code>fetch()</code> with <code>credentials: "same-origin"</code> and
+          <code>redirect: "manual"</code> (15-second timeout, 10 MB per-file and 50 MB total archive
+          caps). Under standard browser rules, same-origin HTTPS requests may include your
+          same-origin session cookies and <code>Referer</code> header over HTTPS.
+        </li>
+        <li>
+          <strong>Cross-Origin Assets (Service Worker &amp; Retry Missing):</strong> Assets and
+          stylesheets hosted on other <code>https://</code> domains are fetched by the extension
+          service worker using <code>mode: "cors"</code>, <code>credentials: "omit"</code> (no
+          cookies or site credentials attached), and <code>redirect: "manual"</code>, including on
+          the initial export attempt before any optional host permission is requested. A CORS
+          refusal prevents the extension from reading the response, but an HTTPS request was still
+          sent to that host. Timeouts are classified separately as <code>timeout</code> and do not
+          trigger host-permission prompts; however, because browsers do not distinguish CORS blocks
+          from other cross-origin fetch errors without host permission, a non-timeout cross-origin
+          fetch failure may appear as retryable with optional host permission.
+        </li>
+        <li>
+          <strong>Optional Host Permissions Scope &amp; Revocation Lifecycle:</strong> When
+          cross-origin <code>https://</code> fetches fail without host permission, clicking
+          <em>Retry Missing</em> requests Chrome's optional host permission only for those specific
+          HTTPS origin patterns (<code>https://&lt;host&gt;/*</code>). Note that Chrome match
+          patterns omit port numbers and cover <strong>all paths and all ports</strong> on that
+          HTTPS host. Before prompting, the extension checks each origin via
+          <code>chrome.permissions.contains()</code>: pre-existing user grants are preserved
+          untouched, and any origin whose prior state cannot be verified (if
+          <code>contains()</code> fails) is <strong>skipped from the permission request</strong> and
+          reported in the HUD so no untracked permission is ever granted. Newly granted origins are
+          ref-counted across tabs (including reserving shared temporary origins during concurrent
+          multi-origin prompts), persisted across MV3 service-worker restarts, and automatically
+          removed via <code>chrome.permissions.remove()</code> immediately after <em>Retry Missing</em>
+          finishes fetching (including on error, tab close, tab navigation, or late approval after
+          the tab closed/navigated). If reading <code>chrome.storage.local</code> fails during
+          cleanup or service-worker startup, the persisted lease ledger is preserved (never wiped
+          while access may remain active), the extension records that full reconciliation is still
+          required, and subsequent HUD or reconciliation checks re-run full stale-lease cleanup once
+          storage recovers before reporting clean status. Similarly, if
+          <code>chrome.permissions.contains()</code> throws while reconciling a closed permission
+          dialog after a service-worker restart, the pending record is preserved (never deleted
+          prematurely or reported as cleanly revoked) and retried until verified, revoking confirmed
+          temporary grants without disturbing pre-existing access. Whenever verification, storage
+          read, or <code>permissions.remove()</code> fails, the extension never reports revocation
+          as successful — it retains pending verification/cleanup state to retry automatically and
+          displays a visible uncertain-state warning (both immediately in the HUD, including on
+          fetch errors or late-approval failures, and on the next HUD open if the original tab
+          closed or navigated away) so you can review and revoke access manually at
+          <code>chrome://extensions</code> &rarr; <strong>Details</strong> &rarr;
+          <strong>Site access</strong>.
+        </li>
+      </ul>
+
+      <h2>4. Local-Only Browser Storage (<code>chrome.storage.local</code>) &amp; Data Deletion</h2>
+      <p>
+        The extension uses strictly on-device <code>chrome.storage.local</code> storage — never
+        synced via <code>chrome.storage.sync</code> and <strong>never transmitted to any server</strong>:
+      </p>
+      <ul>
+        <li>
+          <strong><code>ccai_local_analytics_v1</code> (Local Feature Usage State):</strong>
+          <ul>
+            <li><code>installedAt</code>: timestamp of your first activation/use of the extension.</li>
+            <li><code>firstSuccessRecorded</code>: boolean indicating whether a first copy or export action has occurred.</li>
+            <li><code>successfulExportCount</code>: count of completed local ZIP exports (failed or cancelled exports are not counted).</li>
+            <li>
+              Local configuration flags: <code>phase2GateEnabled</code> (<code>false</code> in v1.0.0),
+              <code>freeExportLimit</code> (<code>5</code>, inactive while <code>phase2GateEnabled</code> is <code>false</code>),
+              and <code>unlocked</code> (<code>false</code>).
+            </li>
+            <li>
+              <code>events</code>: a bounded rolling log (maximum 200 entries) of local lifecycle
+              events — <code>install_open</code> (recorded when opening the inspector),
+              <code>first_success_action</code>, <code>repeat_action</code>, and
+              <code>limit_hit</code> (not triggered while <code>phase2GateEnabled</code> is <code>false</code>).
+              Entries contain only timestamps, action labels (<code>copy_css</code>,
+              <code>copy_tailwind</code>, <code>export_zip</code>), first-run flag, elapsed seconds,
+              export counts, and coverage percentage — <strong>never URLs, page titles, or personal data</strong>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong><code>ccai_temp_permissions_v1</code> (Transient Temporary-Permission Lease Ledger):</strong>
+          Stored only while a <em>Retry Missing</em> permission prompt, active temporary host lease,
+          or pending permission revocation retry is in progress, so MV3 service-worker restarts
+          cannot lose track of temporary grants that must be revoked. Contains only Chrome origin
+          patterns (e.g., <code>https://cdn.example.com/*</code>), internal lease/request/tab/document
+          IDs, and timestamps — never full page URLs or page content. Whenever the last active
+          lease holder or pending request for an origin is released, its revocation obligation is
+          written atomically into <code>pendingRevocations</code> in the same storage update,
+          preserved on transient storage read failures, and deleted automatically from
+          <code>chrome.storage.local</code> only after revocation succeeds or Chrome confirms the
+          permission is absent via <code>chrome.permissions.contains()</code>.
+        </li>
+      </ul>
+      <p>
+        <strong>Deleting Stored Data:</strong> Uninstalling the extension or clearing extension data
+        in Chrome deletes <code>chrome.storage.local</code>. Uninstalling the extension does
+        <strong>not</strong> automatically delete ZIP files already saved to your computer, Chrome's
+        download history entries, or text you copied to the clipboard; delete those separately in
+        your file system and Chrome Downloads history if needed.
+      </p>
+
+      <h2>5. Chrome Permissions Explained</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Why It Is Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>activeTab</code></td>
+            <td>Grants access only to the currently active tab after you click the toolbar icon.</td>
+          </tr>
+          <tr>
+            <td><code>scripting</code></td>
+            <td>Injects the isolated Shadow DOM inspector overlay on demand when activated. No persistent <code>&lt;all_urls&gt;</code> content scripts exist.</td>
+          </tr>
+          <tr>
+            <td><code>storage</code></td>
+            <td>Stores the strictly local-only on-device feature usage counters and bounded 200-entry lifecycle log (<code>ccai_local_analytics_v1</code>) plus transient temporary-permission lease state during Retry Missing (<code>ccai_temp_permissions_v1</code>, removed when idle) inside <code>chrome.storage.local</code>.</td>
+          </tr>
+          <tr>
+            <td><code>downloads</code></td>
+            <td>Saves the locally assembled Page Pack <code>.zip</code> (as a local <code>data:</code> URL) to your Downloads folder and verifies download completion by download ID via <code>chrome.downloads.search</code> and <code>onChanged</code>. Does not contact an external server.</td>
+          </tr>
+          <tr>
+            <td><code>optional_host_permissions</code><br />(<code>https://*/*</code>)</td>
+            <td>Not requested at install; plaintext <code>http://*/*</code> is not requested. Requested per specific HTTPS origin pattern (<code>https://&lt;host&gt;/*</code>, covering all paths and all ports on that host) only when you click <em>Retry Missing</em> after cross-origin HTTPS fetches fail without host permission. Origins whose prior state cannot be verified via <code>chrome.permissions.contains()</code> are skipped from the request to preserve existing access without risking untracked grants. Newly granted origins are ref-counted across tabs (reserving shared origins during concurrent prompts), persisted across MV3 worker restarts, and automatically revoked via <code>chrome.permissions.remove()</code> immediately after Retry Missing completes (including on error, tab close, or navigation). If startup storage reads or post-restart <code>contains()</code> verification or <code>remove()</code> fail, pending records and reconciliation obligations are preserved (never reported as cleanly revoked) and retried automatically once Chrome APIs recover, while warning you in the HUD (including on next open) to review/revoke manually at <code>chrome://extensions</code> &rarr; Details &rarr; Site access.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>6. Chrome Web Store Limited Use Compliance</h2>
+      <p>
+        Clean CSS &amp; Asset Inspector's handling of information received from Chrome APIs strictly
+        adheres to the
+        <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener noreferrer" target="_blank">Chrome Web Store User Data Policy</a>,
+        including the Limited Use requirements. Active-tab styles, page metadata, and assets are
+        processed locally solely to deliver the user-triggered inspection, copy, and ZIP export
+        feature. No user data is sent to the developer, sold, or used for advertising, profiling, or
+        creditworthiness. Apart from the direct HTTPS browser requests to the inspected website's
+        origin and its referenced asset/CDN hosts required to retrieve assets when you explicitly
+        click <em>Export Page Pack</em> or <em>Retry Missing</em> (as disclosed in Section 3), no
+        user data is transferred to third parties.
+      </p>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        This developer utility does not knowingly collect personal information from anyone,
+        including children under 13 (or the applicable age in your jurisdiction).
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        If future versions introduce any new capability that changes how data is handled (for
+        example, an optional external checkout flow for a paid tier), this Privacy Policy will be
+        updated prior to release with a new effective date.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>
+        Questions or privacy inquiries about Clean CSS &amp; Asset Inspector can be sent to:
+        <a href="mailto:support@appinagents.ru">support@appinagents.ru</a>
+      </p>
+
+      <footer>
+        Clean CSS &amp; Asset Inspector &middot; Local Chrome MV3 Extension (Zero Developer Telemetry) &middot;
+        Tailwind CSS is a trademark of Tailwind Labs Inc.; Google Chrome is a trademark of Google LLC.
+      </footer>
+    </main>
+  </body>
+</html>

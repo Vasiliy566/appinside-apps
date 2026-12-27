@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Caption Burner — Offline AI Video Auto-Captions &amp; 4K Subtitle Burner for Mac</title>
+  <meta name="description" content="Generate editable word-timed captions locally on Apple Silicon in 99 languages (100 with optional Large v3 Turbo) from supported MP4, MOV, and MKV files. Style with 6 animated presets and export hardware-encoded 4K MP4, SRT, WebVTT, and FCPXML v1.11.">
+  <style>
+    :root {
+      --bg: #080d18;
+      --bg-elev: #0f172a;
+      --card: #131e35;
+      --border: #233252;
+      --text: #edf2fc;
+      --muted: #98abc9;
+      --accent: #3b82f6;
+      --yellow: #ffd926;
+      --green: #22c55e;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #152342 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 17px;
+      color: #ffffff;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: #ffffff; text-decoration: none; }
+
+    .hero {
+      padding: 64px 0 44px;
+      text-align: center;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #86efac;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 auto 18px;
+      max-width: 820px;
+      color: #ffffff;
+    }
+    .highlight-word {
+      background: var(--yellow);
+      color: #0b1120;
+      padding: 0 10px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary-disabled {
+      background: rgba(59, 130, 246, 0.25);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #dbeafe;
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+    .btn-secondary {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: #1a2947;
+      text-decoration: none;
+    }
+    .cta-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+    .hero-shot {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      background: #0a0f1d;
+    }
+    .hero-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    h2 {
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+    .section-lead {
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 680px;
+      font-size: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #ffffff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step-num {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #0b1120;
+      background: var(--yellow);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+    .presets-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .preset-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .preset-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .preset-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .specs-grid ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .specs-grid li { margin-bottom: 6px; }
+    .support-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #c7ddff;
+    }
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .nav-links { gap: 14px; font-size: 13px; }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">
+        <img src="screenshots/app-icon.png" alt="Offline Caption Burner app icon">
+        <span>Offline Caption Burner</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#presets">Presets</a>
+        <a href="#specs">Specs</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="#support">Support</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill-badge">
+        <span class="dot" aria-hidden="true"></span>
+        Native macOS 14+ &middot; Apple Silicon &middot; Zero Cloud Uploads &middot; Zero Login
+      </div>
+      <h1>
+        Offline AI Video Auto-Captions &amp; <span class="highlight-word">4K Subtitle</span> Burner for Mac
+      </h1>
+      <p class="hero-sub">
+        Import supported MP4, MOV, or MKV footage on Apple Silicon to generate editable word-timed captions locally (99 languages bundled; 100 with optional Large v3 Turbo), apply animated word-highlight presets for 9:16 or 16:9, and export hardware-encoded 4K MP4 alongside SRT, WebVTT, and FCPXML v1.11.
+      </p>
+
+      <div class="cta-row">
+        
+        <button
+          type="button"
+          class="btn btn-primary-disabled"
+          disabled
+          aria-disabled="true"
+          data-store-status="coming-soon"
+          title="Mac App Store link will be activated after release">
+          Mac App Store &mdash; Coming Soon
+        </button>
+        <a class="btn btn-secondary" href="#workflow">See 4-Step Workflow</a>
+      </div>
+      <p class="cta-meta">
+        Free Mac App Store v1.0.0 release &middot; No subscriptions &middot; No per-minute credits &middot; Bundled 99-language Whisper model works offline out of the box
+      </p>
+
+      <div class="hero-shot">
+        <img src="screenshots/01-studio-workspace.png" alt="Offline Caption Burner macOS studio workspace showing live video preview with Active Pill caption overlay, editable Word Timeline, and 6 Animated Presets">
+      </div>
+    </header>
+
+    <section id="workflow" class="block">
+      <h2>One Single-Window Studio. Edit Once, Export Everywhere.</h2>
+      <p class="section-lead">
+        Built around one canonical <code>WordTimeline</code> so proofreading a client name or adjusting a word boundary updates live preview, burned-in 4K MP4, SRT, WebVTT, and FCPXML together.
+      </p>
+      <div class="steps">
+        <div class="card">
+          <span class="step-num">01</span>
+          <h3>Open Supported MP4, MOV, or MKV</h3>
+          <p>Native AVFoundation ingest for supported MP4/MOV clips plus a built-in pure-Swift sandbox-safe Matroska demuxer for MKV/WebM (H.264, HEVC, VP9, AV1 + AAC, Opus, PCM, MP3, FLAC; other MKV codecs like VP8 are not supported).</p>
+        </div>
+        <div class="card">
+          <span class="step-num">02</span>
+          <h3>Transcribe Offline</h3>
+          <p>Bundled 99-language starter model (<code>ggml-base-q5_1.bin</code>) runs locally on Apple Silicon Metal with VAD silence skipping, repetition guards, and 1-click Language Lock filtered to your active model.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">03</span>
+          <h3>Proofread &amp; Style Once</h3>
+          <p>Automatic speech recognition may mishear names, accents, or specialized terms &mdash; review captions in the Word Timeline, fix terms with Find &amp; Replace All, nudge timestamps (&plusmn;0.05s), and preview 6 animated presets.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">04</span>
+          <h3>1-Click Hardware 4K Export</h3>
+          <p>Export hardware-encoded VideoToolbox H.264 or HEVC MP4 up to 4K UHD alongside synchronized SRT, WebVTT, and DTD-validated FCPXML v1.11 with atomic overwrite protection.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="block">
+      <h2>Engineered for Confidential &amp; Multilingual Client Footage</h2>
+      <p class="section-lead">
+        Keep unreleased interviews, agency cuts, and OBS/Zoom MKV captures on your local SSD without waiting in cloud render queues.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Bundled Offline Model + Optional Pro Model</h3>
+          <p>Transcribe immediately offline using the SHA-256 verified 99-language starter model. Want improved accuracy on accented speech, technical terms, or Cantonese? Optionally download <code>Large v3 Turbo Q5_0</code> (~547 MB, 100 languages) once from Hugging Face in Settings &mdash; it runs locally afterward. Always review generated captions before final export.</p>
+        </div>
+        <div class="card">
+          <h3>Verified VideoToolbox Hardware 4K</h3>
+          <p>Explicitly requests and verifies an Apple VideoToolbox hardware encoder session for H.264 and HEVC up to 3840&times;2160 (landscape) or 2160&times;3840 (portrait) in Rec. 709, preserving source frame rate and A/V sync.</p>
+        </div>
+        <div class="card">
+          <h3>Multilingual Scripts &amp; Safe Zones</h3>
+          <p>Uses macOS <code>NaturalLanguage</code> word tokenization for Japanese, Chinese, and Thai, supports RTL Arabic/Hebrew/Persian/Urdu scripts, and keeps captions inside automatic 9:16 and 16:9 safe-zone bounds.</p>
+        </div>
+        <div class="card">
+          <h3>SRT, WebVTT &amp; FCPXML v1.11</h3>
+          <p>Export standard SubRip <code>.srt</code>, W3C-escaped <code>.vtt</code>, and <code>.fcpxml</code> v1.11 (validated against Apple's <code>FCPXMLv1_11.dtd</code>) with non-overlapping frame-aligned word title clips and markers.</p>
+        </div>
+        <div class="card">
+          <h3>Atomic Staging &amp; Rollback Safety</h3>
+          <p>Every export stages into a temporary directory before committing. If files already exist, choose <em>Keep Both</em> or <em>Replace Existing</em> &mdash; existing files remain protected if an encode or I/O error occurs.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Account. Zero Tracking.</h3>
+          <p>No sign-in, no developer telemetry servers, and no ad SDKs. Optional local-only usage counters can be disabled or cleared anytime inside Settings, where the full Privacy Policy and MIT open-source notices are also readable offline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="presets" class="block">
+      <h2>6 Curated Animated Word-Highlight Presets</h2>
+      <p class="section-lead">
+        Customize font family (6 bold typefaces), text scale (65%&ndash;160%), safe-zone vertical placement, 6 accent swatches, ALL CAPS, and max words per line.
+      </p>
+      <div class="presets-list">
+        <div class="preset-item">
+          <div class="preset-title"><span class="swatch" style="background:#ffd926;"></span> Karaoke Fill</div>
+          <p>Smooth progressive color sweep across each spoken word.</p>
+        </div>
+        <div class="preset-item">
+          <div class="preset-title"><span class="swatch" style="background:#2675fa;"></span> Active Pill</div>
+          <p>Rounded accent pill snapping cleanly behind the active word.</p>
+        </div>
+        <div class="preset-item">
+          <div class="preset-title"><span class="swatch" style="background:#29e073;"></span> Pop Scale</div>
+          <p>Punchy kinetic scale bounce on the active word.</p>
+        </div>
+        <div class="preset-item">
+          <div class="preset-title"><span class="swatch" style="background:#fa4757;"></span> Broadcast Lower-Third</div>
+          <p>Editorial left-aligned dark ribbon with crisp accent bar.</p>
+        </div>
+        <div class="preset-item">
+          <div class="preset-title"><span class="swatch" style="background:#ffad24;"></span> Dual-Line Punch</div>
+          <p>Bold 2-line creator subtitle box with spoken-word pop.</p>
+        </div>
+        <div class="preset-item">
+          <div class="preset-title"><span class="swatch" style="background:#1fd6fa;"></span> Minimal High-Contrast</div>
+          <p>Clean cinema typography with dark shadow and soft glow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs" class="block">
+      <h2>Technical Specifications</h2>
+      <div class="specs-grid">
+        <div class="card">
+          <h3>System Requirements</h3>
+          <ul>
+            <li>macOS 14.0 (Sonoma) or later</li>
+            <li>Apple Silicon Mac (<code>arm64</code>)</li>
+            <li>Hardware VideoToolbox H.264 / HEVC encoder</li>
+            <li>~60 MB bundled starter model (99 languages; optional +547 MB for Large v3 Turbo with 100 languages)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Supported Inputs &amp; Codec Notes</h3>
+          <ul>
+            <li>Containers: MP4, M4V, MOV, MKV, WebM (via Open Video, drag-and-drop, or Finder Open With)</li>
+            <li>MP4/M4V/MOV: codecs supported by macOS AVFoundation on your Mac</li>
+            <li>MKV/WebM Video: H.264 (AVC), HEVC, VP9, AV1 (other codecs such as VP8 are not supported; VP9/AV1 decoding depends on macOS &amp; your Mac model)</li>
+            <li>MKV/WebM Audio: AAC, Opus, Linear PCM, MP3, FLAC</li>
+            <li>CFR and VFR source recordings, 9:16 portrait &amp; 16:9 landscape</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Supported Outputs</h3>
+          <ul>
+            <li>Burned-in MP4: H.264 (AVC) or HEVC (H.265), Match Source / 1080p / 4K UHD (Rec. 709)</li>
+            <li>SubRip <code>.srt</code> sidecar</li>
+            <li>W3C WebVTT <code>.vtt</code> sidecar</li>
+            <li>Final Cut Pro XML <code>.fcpxml</code> v1.11 (Apple DTD validated)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="block">
+      <div class="support-box">
+        <div>
+          <h2 style="margin-bottom:6px;">Support &amp; Privacy</h2>
+          <p style="margin:0;color:var(--muted);font-size:15px;">
+            Need help with a video format, language lock, or export workflow? Reach us at <a href="mailto:support@appinagents.ru">support@appinagents.ru</a>.
+            
+          </p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-secondary" href="privacy-policy.html">Read Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Offline Caption Burner. Built natively for macOS on Apple Silicon.</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="#support">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>
